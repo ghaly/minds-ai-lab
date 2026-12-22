@@ -7,11 +7,11 @@
   date: "2026-12-21"   # date de mise en ligne : [à confirmer]
   title:
     fr: "Mise en ligne du site du laboratoire"
-    en: "The lab website is online"
+    en: "The lab’s new website is online"
     ar: "إطلاق الموقع الإلكتروني للمختبر"
   summary:
     fr: "Le nouveau site de MINDS-AI Lab présente nos axes de recherche, notre équipe et nos offres de stage et de doctorat."
-    en: "The new MINDS-AI Lab website presents our research themes, our team, and our internship and PhD openings."
+    en: "The new MINDS-AI Lab website introduces our research themes."
     ar: "يعرض الموقع الجديد لمختبر MINDS-AI محاور بحثنا وفريقنا وعروض التدريب والدكتوراه."
   body:
     fr: |
@@ -19,9 +19,9 @@
 
       Les contenus seront complétés au fur et à mesure.
     en: |
-      The new MINDS-AI Lab website presents our research themes, our team, and our internship and PhD openings.
+      The new MINDS-AI Lab website introduces our research themes.
 
-      Content will be added progressively.
+      Information about our team, publications and open positions will be added over time.
     ar: |
       يعرض الموقع الجديد لمختبر MINDS-AI محاور بحثنا وفريقنا وعروض التدريب والدكتوراه.
 

@@ -12,7 +12,7 @@
     ar: "النماذج اللغوية الكبيرة (LLM) للغات قليلة الموارد"
   summary:
     fr: "Le hassaniya, le pulaar, le wolof et le soninké disposent de peu de textes et d’enregistrements numériques. Nous cherchons à adapter les modèles de langue à ces langues, pour qu’elles aient leur place dans les outils d’IA. [à confirmer]"
-    en: "Hassaniya, Pulaar, Wolof and Soninke have few digital texts and recordings. We work on adapting language models to these languages, so that they have their place in AI tools. [à confirmer]"
+    en: "Hassaniya, Pulaar, Wolof and Soninke have very little digital text and speech data. We work on adapting language models to these languages so that AI tools support them better. [à confirmer]"
     ar: "لا يتوفر للحسانية والبولارية والولفية والسوننكية سوى القليل من النصوص والتسجيلات الرقمية. نعمل على تكييف النماذج اللغوية مع هذه اللغات حتى تجد مكانها في أدوات الذكاء الاصطناعي. [à confirmer]"
 
 - id: frugal-ai
@@ -23,7 +23,7 @@
     ar: "الذكاء الاصطناعي المقتصد"
   summary:
     fr: "Concevoir des modèles qui demandent moins de données, de calcul et d’énergie, pour qu’ils fonctionnent aussi avec du matériel modeste. [à confirmer]"
-    en: "Designing models that need less data, computing power and energy, so that they also run on modest hardware. [à confirmer]"
+    en: "We design models that require less data, computation and energy, so that they can also run on modest hardware. [à confirmer]"
     ar: "تصميم نماذج تحتاج إلى قدر أقل من البيانات والحوسبة والطاقة، لتعمل أيضًا على أجهزة متواضعة. [à confirmer]"
 
 # Pour ajouter un axe, copiez un bloc ci-dessus et changez son id.
