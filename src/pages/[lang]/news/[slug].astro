@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
 import Txt from '../../../components/Txt.astro';
 import { news, tr, url, formatDate, pageUrl, plain } from '../../../lib/data';
 import { langList, useT, type Lang } from '../../../i18n/ui';
@@ -14,11 +15,11 @@ const title = tr(item.title, lang);
 const paragraphs = tr(item.body ?? item.summary, lang).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 ---
 <Base lang={lang} title={plain(title)} description={tr(item.summary, lang)} path={`news/${item.slug}`} current="news">
+  <PageHeader lang={lang} title={plain(title)} parent={{ label: t('nav.news'), href: pageUrl(lang, 'news') }} />
   <article class="container section prose">
-    <p><a href={pageUrl(lang, 'news')}>{lang === 'ar' ? '→' : '←'} {t('news.back')}</a></p>
-    <h1><Txt text={title} /></h1>
-    <p class="muted"><time datetime={item.date}>{formatDate(item.date, lang)}</time></p>
+    <p class="muted small"><time datetime={item.date}>{formatDate(item.date, lang)}</time></p>
     {item.image && <img src={url(`images/news/${item.image}`)} alt={tr(item.image_alt, lang)} loading="lazy" />}
     {paragraphs.map((p) => <p><Txt text={p} /></p>)}
+    <p><a class="link-arrow link-arrow--back" href={pageUrl(lang, 'news')}>{t('news.back')}</a></p>
   </article>
 </Base>

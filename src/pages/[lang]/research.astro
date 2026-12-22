@@ -11,7 +11,7 @@ const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 ---
 <Base lang={lang} title={t('nav.research')} path="research">
-  <PageHeader lang={lang} title={t('nav.research')} intro={t('research.intro')} />
+  <PageHeader lang={lang} title={t('nav.research')} intro={t(projects.length ? 'research.intro' : 'research.introThemes')} />
 
   <div class="container">
     {themes.map((th) => {
@@ -57,9 +57,9 @@ const t = useT(lang);
   .theme { display: grid; gap: 1.25rem 4rem; padding-block: clamp(2rem, 4vw, 3.25rem); }
   .theme + .theme { border-top: 1px solid var(--color-border); }
   .theme h2 { margin: 0; }
-  .theme-head { display: flex; gap: 1.1rem; align-items: center; }
+  .theme-head { display: flex; gap: 1.1rem; align-items: center; align-self: start; }
   .theme-head :global(.icon-tile) { margin: 0; flex-shrink: 0; }
-  .theme-text { font-size: 1.15rem; line-height: 1.6; max-width: 42rem; margin: 0; }
+  .theme-text { font-size: 1.15rem; line-height: 1.6; max-width: var(--measure); margin: 0; }
   :global(html[lang="ar"]) .theme-text { line-height: 1.85; }
   .projects-title { margin: 2.25rem 0 1rem; }
   @media (min-width: 60rem) { .theme { grid-template-columns: 1fr 1.6fr; } }

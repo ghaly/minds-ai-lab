@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Empty from '../../components/Empty.astro';
 import PubItem from '../../components/PubItem.astro';
-import { publications, themes, tr, plain, colon, langPaths } from '../../lib/data';
+import { publications, themes, themeLabel, colon, langPaths } from '../../lib/data';
 import { useT, type Lang } from '../../i18n/ui';
 
 export const getStaticPaths = langPaths;
@@ -34,11 +34,11 @@ const usedThemes = themes.filter((th) => publications.some((p) => p.themes.inclu
               <label for="f-theme">{t('pubs.filterTheme')}</label>
               <select id="f-theme" name="theme">
                 <option value="">{t('pubs.all')}</option>
-                {usedThemes.map((th) => <option value={th.id}>{plain(tr(th.title, lang))}</option>)}
+                {usedThemes.map((th) => <option value={th.id}>{themeLabel(th, lang)}</option>)}
               </select>
             </div>
           )}
-          <p class="muted small" aria-live="polite">{t('pubs.count')}{colon(lang)} <span data-count>{publications.length}</span></p>
+          <p class="muted small" role="status">{t('pubs.count')}{colon(lang)} <span data-count>{publications.length}</span></p>
         </form>
 
         {years.map((y) => (
@@ -107,12 +107,13 @@ const usedThemes = themes.filter((th) => publications.some((p) => p.themes.inclu
 </script>
 
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; padding: 1rem; background: var(--color-surface); border-radius: var(--radius); margin-bottom: 1.5rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; padding: 1.25rem; background: var(--color-surface); border-radius: var(--radius); margin-bottom: 2.25rem; }
   .filters > div { display: flex; flex-direction: column; gap: .25rem; }
   .filters > div { min-width: 0; max-width: 100%; }
   .filters select { max-width: 100%; text-overflow: ellipsis; }
   .filters > div:first-child { flex: 1 1 14rem; }
   .filters p { margin: 0 0 .4rem; margin-inline-start: auto; }
+  @media (max-width: 40rem) { .filters > div { flex: 1 1 100%; } }
   .filters[hidden] { display: none; }
   .year { margin-bottom: 2.5rem; }
   .year h2 { font-size: 1.4rem; padding-bottom: .5rem; border-bottom: 2px solid var(--color-primary); display: inline-block; margin-bottom: 0; }

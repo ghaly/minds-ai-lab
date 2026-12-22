@@ -24,8 +24,8 @@ const fr = {
   'nav.news': 'Actualités',
   'nav.join': 'Nous rejoindre',
   'nav.contact': 'Contact',
-  'crumbs': "Fil d'Ariane",
-  'home.themes.sub': 'Nos recherches s’organisent autour de quelques axes, chacun porté par des projets et des collaborations.',
+  'crumbs': 'Fil d’Ariane',
+  'home.themes.sub': 'Nos recherches s’organisent autour des axes suivants.',
   'home.news.sub': 'Soutenances, articles acceptés, événements et partenariats.',
   'home.pubs.sub': 'Nos derniers articles de revues et de conférences.',
   'home.explore': 'En savoir plus',
@@ -35,6 +35,11 @@ const fr = {
   'menu': 'Menu',
   'lang.switch': 'Langue',
   'nav.label': 'Navigation principale',
+  'footer.lab': 'Le laboratoire',
+  'footer.work': 'Travailler avec nous',
+  '404.title': 'Page introuvable',
+  '404.text': 'Cette page n’existe pas ou a changé d’adresse.',
+  '404.home': 'Retour à l’accueil',
 
   'home.title': 'Laboratoire de recherche en intelligence artificielle',
   'home.join': 'Stages, thèses et partenariats',
@@ -48,8 +53,10 @@ const fr = {
   'all.news': 'Toutes les actualités',
   'all.pubs': 'Toutes les publications',
   'all.research': 'Tous les axes et projets',
+  'all.themes': 'Tous les axes',
 
   'research.intro': 'Nos axes de recherche et les projets en cours.',
+  'research.introThemes': 'Les questions sur lesquelles nous travaillons.',
   'research.projects': 'Projets',
   'research.ongoing': 'En cours',
   'research.completed': 'Terminé',
@@ -93,7 +100,8 @@ const fr = {
 
   'join.intro': 'Stages, thèses, postdocs et partenariats.',
   'join.openings': 'Offres en cours',
-  'join.noOpenings': 'Aucune offre publiée pour le moment. Les candidatures spontanées sont bienvenues.',
+  'join.noOpenings': 'Aucune offre publiée pour le moment.',
+  'join.spontaneous': 'Les candidatures spontanées sont bienvenues.',
   'join.deadline': 'Date limite',
   'join.details': 'Voir l’offre',
   'join.internship': 'Stage',
@@ -138,6 +146,11 @@ const en: Dict = {
   'menu': 'Menu',
   'lang.switch': 'Language',
   'nav.label': 'Main navigation',
+  'footer.lab': 'The lab',
+  'footer.work': 'Work with us',
+  '404.title': 'Page not found',
+  '404.text': 'This page does not exist or has moved.',
+  '404.home': 'Back to home',
 
   'home.title': 'Artificial intelligence research lab',
   'home.join': 'Internships, PhDs and partnerships',
@@ -151,8 +164,10 @@ const en: Dict = {
   'all.news': 'All news',
   'all.pubs': 'All publications',
   'all.research': 'All themes and projects',
+  'all.themes': 'All themes',
 
   'research.intro': 'Our research themes and ongoing projects.',
+  'research.introThemes': 'The questions we work on.',
   'research.projects': 'Projects',
   'research.ongoing': 'Ongoing',
   'research.completed': 'Completed',
@@ -196,7 +211,8 @@ const en: Dict = {
 
   'join.intro': 'Internships, PhDs, postdocs and partnerships.',
   'join.openings': 'Open positions',
-  'join.noOpenings': 'There are no open positions at the moment, but we welcome speculative applications.',
+  'join.noOpenings': 'There are no open positions at the moment.',
+  'join.spontaneous': 'We welcome speculative applications.',
   'join.deadline': 'Application deadline',
   'join.details': 'View position',
   'join.internship': 'Internship',
@@ -229,7 +245,7 @@ const ar: Dict = {
   'nav.join': 'انضمّوا إلينا',
   'nav.contact': 'اتصلوا بنا',
   'crumbs': 'مسار التنقل',
-  'home.themes.sub': 'تتوزّع أبحاثنا على عدد من المحاور، ولكل محور مشاريعه وشراكاته.',
+  'home.themes.sub': 'تتوزّع أبحاثنا على المحاور التالية.',
   'home.news.sub': 'مناقشات الأطروحات، والمقالات المقبولة، والفعاليات، والشراكات.',
   'home.pubs.sub': 'أحدث مقالاتنا في المجلات والمؤتمرات.',
   'home.explore': 'اعرفوا المزيد',
@@ -239,6 +255,11 @@ const ar: Dict = {
   'menu': 'القائمة',
   'lang.switch': 'اللغة',
   'nav.label': 'القائمة الرئيسية',
+  'footer.lab': 'المختبر',
+  'footer.work': 'العمل معنا',
+  '404.title': 'الصفحة غير موجودة',
+  '404.text': 'هذه الصفحة غير موجودة أو تغيّر عنوانها.',
+  '404.home': 'العودة إلى الصفحة الرئيسية',
 
   'home.title': 'مختبر أبحاث في الذكاء الاصطناعي',
   'home.join': 'التدريب والدكتوراه والشراكات',
@@ -252,8 +273,10 @@ const ar: Dict = {
   'all.news': 'كل الأخبار',
   'all.pubs': 'كل المنشورات',
   'all.research': 'كل المحاور والمشاريع',
+  'all.themes': 'كل المحاور',
 
   'research.intro': 'محاور بحثنا والمشاريع الجارية.',
+  'research.introThemes': 'القضايا التي نعمل عليها.',
   'research.projects': 'المشاريع',
   'research.ongoing': 'جارٍ',
   'research.completed': 'مكتمل',
@@ -297,7 +320,8 @@ const ar: Dict = {
 
   'join.intro': 'التدريب، والدكتوراه، وما بعد الدكتوراه، والشراكات.',
   'join.openings': 'العروض الحالية',
-  'join.noOpenings': 'لا توجد عروض منشورة حاليًا، لكن يسعدنا استقبال طلباتكم في أي وقت.',
+  'join.noOpenings': 'لا توجد عروض منشورة حاليًا.',
+  'join.spontaneous': 'يسعدنا استقبال طلباتكم في أي وقت.',
   'join.deadline': 'آخر موعد للتقديم',
   'join.details': 'تفاصيل العرض',
   'join.internship': 'تدريب',
@@ -323,6 +347,9 @@ const ar: Dict = {
 export const ui: Record<Lang, Dict> = { fr, en, ar };
 export type UiKey = keyof typeof fr;
 
+/** Français : espace insécable devant « ? ! : ; » pour qu'ils ne passent jamais seuls à la ligne. */
+export const typo = (s: string, lang: Lang) => lang === 'fr' ? s.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : s;
+
 export function useT(lang: Lang) {
-  return (key: UiKey) => ui[lang][key] ?? ui[defaultLang][key];
+  return (key: UiKey) => typo(ui[lang][key], lang);
 }

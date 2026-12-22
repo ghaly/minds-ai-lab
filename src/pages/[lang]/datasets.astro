@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Empty from '../../components/Empty.astro';
 import Txt from '../../components/Txt.astro';
-import { datasets, publications, tr, themeById, colon, langPaths } from '../../lib/data';
+import { datasets, publications, tr, themeById, themeLabel, plain, colon, langPaths } from '../../lib/data';
 import { useT, type Lang } from '../../i18n/ui';
 
 export const getStaticPaths = langPaths;
@@ -30,16 +30,16 @@ const groups = [
               return (
                 <article class="card" id={d.id}>
                   <h3><Txt text={tr(d.title, lang)} /></h3>
-                  {th && <p><span class="tag"><Txt text={tr(th.title, lang)} /></span></p>}
+                  {th && <p><span class="tag">{themeLabel(th, lang)}</span></p>}
                   {d.summary && <p><Txt text={tr(d.summary, lang)} /></p>}
                   {d.license && <p class="small"><strong>{t('data.license')}{colon(lang)}</strong> {d.license}</p>}
                   {pub && (
                     <details>
-                      <summary>{t('data.cite')}</summary>
-                      <pre dir="ltr"><code>{pub.raw}</code></pre>
+                      <summary>{t('data.cite')}<span class="visually-hidden">{colon(lang)} {plain(tr(d.title, lang))}</span></summary>
+                      <pre dir="ltr" tabindex="0" role="region" aria-label={`BibTeX — ${plain(tr(d.title, lang))}`}><code>{pub.raw}</code></pre>
                     </details>
                   )}
-                  {d.url && <p><a class="btn" href={d.url}>{t('data.access')}</a></p>}
+                  {d.url && <p class="card-foot"><a class="btn" href={d.url}>{t('data.access')}<span class="visually-hidden">{colon(lang)} {plain(tr(d.title, lang))}</span></a></p>}
                 </article>
               );
             })}
@@ -51,6 +51,7 @@ const groups = [
 </Base>
 
 <style>
-  details summary { cursor: pointer; color: var(--color-accent); margin-bottom: .5rem; }
-  pre { background: var(--color-surface); padding: .75rem; overflow-x: auto; font-size: .8rem; border-radius: 6px; text-align: left; }
+  section h2 { margin-bottom: 1.25rem; }
+  .section + .section { padding-top: 0; }
+  details { margin-bottom: 1rem; }
 </style>

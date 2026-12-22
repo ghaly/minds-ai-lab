@@ -10,9 +10,14 @@ export default defineConfig({
   markdown: { syntaxHighlight: false }, // non utilisé ; incompatible avec cette politique
   security: {
     csp: {
+      // 'inline-speculation-rules' n'autorise que les règles de préchargement, aucun script.
+      scriptDirective: { resources: ["'self'", "'inline-speculation-rules'"] },
       directives: ["default-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'"],
     },
   },
+  // Changement de page immédiat : les pages liées visibles à l'écran sont téléchargées à l'avance
+  // (sauf connexion lente ou économie de données) ; voir aussi « speculationrules » dans Base.astro.
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   devToolbar: { enabled: false }, // masque la barre d'outils d'Astro en local
   trailingSlash: 'always',
   build: { format: 'directory' },

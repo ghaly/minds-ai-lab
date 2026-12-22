@@ -1,46 +1,45 @@
 ---
 import type { Publication } from '../lib/bibtex';
-import { tr, themeById, plain } from '../lib/data';
+import { themeById, themeLabel, plain } from '../lib/data';
 import { useT, type Lang } from '../i18n/ui';
 import Txt from './Txt.astro';
 interface Props { pub: Publication; lang: Lang; showBib?: boolean }
 const { pub, lang, showBib = false } = Astro.props;
 const t = useT(lang);
 const doiUrl = pub.doi ? (pub.doi.startsWith('http') ? pub.doi : `https://doi.org/${pub.doi}`) : undefined;
+const hasLinks = pub.themes.some(themeById) || !!(doiUrl || pub.pdf || pub.url || pub.code);
 ---
-<li class="pub" data-year={pub.year} data-themes={pub.themes.join(' ')} data-text={`${pub.title} ${pub.authors.join(' ')} ${pub.venue}`.toLowerCase()}>
+<li class:list={['pub', { 'pub--year': !showBib }]} data-year={pub.year} data-themes={pub.themes.join(' ')} data-text={`${pub.title} ${pub.authors.join(' ')} ${pub.venue}`.toLowerCase()}>
   <p class="pub-title" dir="auto"><Txt text={pub.title} /></p>
   <p class="pub-meta" dir="auto">
     <span>{pub.authors.join(', ')}</span>.{' '}
     {pub.venue && <em><bdi>{pub.venue}</bdi></em>}{pub.venue && ', '}<span>{pub.year}</span>.
     {pub.note && <span class="muted"> {pub.note}</span>}
   </p>
-  <p class="pub-links">
-    {pub.themes.map((id) => { const th = themeById(id); return th ? <span class="tag"><Txt text={tr(th.title, lang)} /></span> : null; })}
+  {hasLinks && <p class="pub-links">
+    {pub.themes.map((id) => { const th = themeById(id); return th ? <span class="tag">{themeLabel(th, lang)}</span> : null; })}
     {doiUrl && <a href={doiUrl}>DOI<span class="visually-hidden"> — {plain(pub.title)}</span></a>}
     {pub.pdf && <a href={pub.pdf}>PDF<span class="visually-hidden"> — {plain(pub.title)}</span></a>}
     {pub.url && !pub.pdf && <a href={pub.url}>URL<span class="visually-hidden"> — {plain(pub.title)}</span></a>}
     {pub.code && <a href={pub.code}>Code<span class="visually-hidden"> — {plain(pub.title)}</span></a>}
-  </p>
+  </p>}
   {showBib && (
     <details class="pub-bib">
       <summary>{t('pubs.bibtex')}<span class="visually-hidden"> — {plain(pub.title)}</span></summary>
-      <pre dir="ltr"><code>{pub.raw}</code></pre>
+      <pre dir="ltr" tabindex="0" role="region" aria-label={`BibTeX — ${plain(pub.title)}`}><code>{pub.raw}</code></pre>
     </details>
   )}
 </li>
 
 <style>
-  .pub { display: grid; grid-template-columns: 4.5rem 1fr; gap: .25rem 1.25rem; padding-block: 1.25rem; border-bottom: 1px solid var(--color-border); }
-  .pub::before { content: attr(data-year); grid-row: span 3; font-family: var(--font-latin); font-weight: 600; color: var(--color-accent); font-size: .95rem; padding-top: .1rem; }
+  .pub { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem 1.25rem; padding-block: 1.25rem; border-bottom: 1px solid var(--color-border); overflow-wrap: anywhere; }
+  /* Accueil : l'année est devant chaque titre. Page Publications : elle est déjà dans le titre du groupe. */
+  .pub--year::before { content: attr(data-year); font-family: var(--font-latin); font-weight: 600; color: var(--color-accent); font-size: .95rem; padding-top: .1rem; }
   .pub-title { font-weight: 600; margin: 0; color: var(--color-primary); font-size: 1.08rem; line-height: 1.4; }
   .pub-meta { margin: 0; color: var(--color-muted); font-size: .95rem; }
-  .pub-title, .pub-meta { text-align: match-parent; }
+  .pub-title, .pub-meta { max-width: 44rem; text-align: match-parent; }
   .pub-links { margin: .35rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .88rem; }
   .pub-links a { font-weight: 600; text-decoration: none; padding: .15rem .6rem; border: 1px solid var(--color-border); border-radius: 999px; }
   .pub-links a:hover { border-color: var(--color-accent); }
-  .pub-bib { grid-column: 2; }
-  .pub-bib summary { cursor: pointer; font-size: .88rem; color: var(--color-accent); margin-top: .4rem; font-weight: 600; }
-  .pub-bib pre { background: var(--color-surface); padding: .9rem; overflow-x: auto; font-size: .8rem; border-radius: var(--radius-sm); text-align: left; border: 1px solid var(--color-border); }
-  @media (max-width: 30rem) { .pub { grid-template-columns: 1fr; } .pub::before { grid-row: auto; } .pub-bib { grid-column: 1; } }
+  @media (min-width: 30.01rem) { .pub--year { grid-template-columns: 4.5rem minmax(0, 1fr); } .pub--year::before { grid-row: span 3; } }
 </style>

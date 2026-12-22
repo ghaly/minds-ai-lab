@@ -1,7 +1,7 @@
 // Lecture des fichiers de contenu (src/data) et petites fonctions utiles.
 import { existsSync } from 'node:fs';
 import { load } from 'js-yaml';
-import { defaultLang, type Lang } from '../i18n/ui';
+import { defaultLang, typo, type Lang } from '../i18n/ui';
 import { parseBibtex, type Publication } from './bibtex';
 import { validateContent } from './validate';
 
@@ -24,7 +24,7 @@ export interface Site {
   contact: { email?: string; phone?: string; address?: Localized; map_url?: string };
   links: Record<string, string>;
 }
-export interface Theme { id: string; icon?: string; title: Localized; summary: Localized }
+export interface Theme { id: string; icon?: string; title: Localized; short?: Localized; summary: Localized }
 export type Role = 'head' | 'permanent' | 'postdoc' | 'engineer' | 'phd' | 'alumni';
 export interface Member {
   name: string; role: Role; title?: Localized; bio?: Localized; photo?: string;
@@ -72,8 +72,9 @@ if (problems.length) throw new Error(`Contenu à corriger dans src/data :\n- ${p
 /** Choisit la bonne langue d'un champ traduit ; repli sur le français. */
 export function tr(value: Localized | undefined, lang: Lang): string {
   if (value == null) return '';
-  if (typeof value === 'string') return value;
-  return value[lang] || value[defaultLang] || Object.values(value).find(Boolean) || '';
+  if (typeof value === 'string') return typo(value, lang);
+  if (value[lang]) return typo(value[lang], lang);
+  return typo(value[defaultLang] ?? '', defaultLang) || Object.values(value).find(Boolean) || '';
 }
 
 /** Adresse interne, en tenant compte du sous-dossier GitHub Pages. */
@@ -97,6 +98,12 @@ export function formatDate(iso: string, lang: Lang): string {
 export function themeById(id?: string) {
   return themes.find((t) => t.id === id);
 }
+
+/** Nom court d'un axe pour les étiquettes et les filtres ; à défaut, son titre. */
+export const themeLabel = (th: Theme, lang: Lang) => plain(tr(th.short ?? th.title, lang));
+
+/** Grille adaptée au nombre de cartes, pour ne pas laisser une carte seule sur sa ligne. */
+export const gridCols = (n: number) => n === 1 ? '' : n % 3 === 0 ? 'grid--3' : 'grid--2';
 
 export const TODO = '[à confirmer]';
 /** Texte sans la mention « [à confirmer] ». */

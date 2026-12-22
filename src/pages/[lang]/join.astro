@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Txt from '../../components/Txt.astro';
 import Empty from '../../components/Empty.astro';
-import { openings, site, tr, formatDate, pageUrl, known, hasContact, colon, langPaths } from '../../lib/data';
+import { openings, site, tr, formatDate, pageUrl, known, hasContact, colon, gridCols, langPaths } from '../../lib/data';
 import { useT, type Lang, type UiKey } from '../../i18n/ui';
 
 export const getStaticPaths = langPaths;
@@ -26,10 +26,11 @@ const blocks = [
 
   <section class="section section--tight">
     <div class="container">
+      {!hasContact && <div class="notice"><Empty text={t('contact.none')} icon="mail" /></div>}
       <div class="grid grid--3">
         {blocks.map((b) => (
-          <article class="card path">
-            <span class="path-icon" aria-hidden="true">
+          <article class="card">
+            <span class="icon-tile" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={b.icon} /></svg>
             </span>
             <h2 class="h3">{b.title}</h2>
@@ -38,20 +39,16 @@ const blocks = [
           </article>
         ))}
       </div>
-      {!hasContact && <div class="notice"><Empty text={t('contact.none')} icon="news" /></div>}
     </div>
   </section>
 
   <section class="section section--alt" aria-labelledby="h-openings">
     <div class="container">
       <div class="section-head">
-        <div>
-          <p class="eyebrow">{t('nav.join')}</p>
-          <h2 id="h-openings">{t('join.openings')}</h2>
-        </div>
+        <h2 id="h-openings">{t('join.openings')}</h2>
       </div>
       {openings.length ? (
-        <div class="grid grid--2">
+        <div class={`grid ${gridCols(openings.length)}`}>
           {openings.map((o) => (
             <article class={`card ${o.url ? 'card--link' : ''}`}>
               <p class="card-meta">
@@ -64,14 +61,12 @@ const blocks = [
             </article>
           ))}
         </div>
-      ) : <Empty text={t('join.noOpenings')} icon="user" />}
+      ) : <Empty text={hasContact ? `${t('join.noOpenings')} ${t('join.spontaneous')}` : t('join.noOpenings')} icon="user" />}
     </div>
   </section>
 </Base>
 
 <style>
-  .notice { margin-top: 1.5rem; }
+  .notice { margin-bottom: 1.5rem; }
   .h3 { font-size: 1.25rem; }
-  .path-icon { width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 12px; background: var(--color-primary-soft); color: var(--color-primary); margin-bottom: 1.25rem; }
-  .path:hover .path-icon { background: var(--color-accent-soft); color: var(--color-accent); }
 </style>

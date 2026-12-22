@@ -1,12 +1,30 @@
 ---
+// Une seule page 404 pour tout le site : les trois langues y figurent.
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { pageUrl } from '../lib/data';
+import { langList, languages, useT } from '../i18n/ui';
+const fr = useT('fr');
 ---
-<Base lang="fr" title="Page introuvable" path="" noindex>
-  <section class="section container">
-    <h1>Page introuvable</h1>
-    <p>La page demandée n'existe pas. <a href={pageUrl('fr')}>Retour à l'accueil</a></p>
-    <p lang="en" dir="ltr">Page not found. <a href={pageUrl('en')}>Back to home</a></p>
-    <p lang="ar" dir="rtl">الصفحة غير موجودة. <a href={pageUrl('ar')}>العودة إلى الصفحة الرئيسية</a></p>
-  </section>
+<Base lang="fr" title={fr('404.title')} path="" noindex>
+  <PageHeader lang="fr" title={fr('404.title')} />
+  <div class="container section">
+    <div class="grid grid--3">
+      {langList.map((l) => {
+        const t = useT(l);
+        return (
+          <section class="card" lang={l} dir={languages[l].dir}>
+            <h2>{t('404.title')}</h2>
+            <p class="muted">{t('404.text')}</p>
+            <p class="card-foot"><a class="link-arrow" href={pageUrl(l)}>{t('404.home')}</a></p>
+          </section>
+        );
+      })}
+    </div>
+  </div>
 </Base>
+
+<style>
+  h2 { font-size: 1.25rem; }
+  .card:lang(ar) { font-family: var(--font-arabic); }
+</style>
