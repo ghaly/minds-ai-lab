@@ -23,7 +23,10 @@ const desc = plain(description ?? tr(site.mission, lang));
 const canonical = new URL(pageUrl(lang, path), Astro.site).href;
 const alt = (l: Lang) => new URL(pageUrl(l, path), Astro.site).href;
 // Chrome et Edge : la page visée est préparée entièrement dès que l'on survole ou touche son lien.
-const speculation = JSON.stringify({ prerender: [{ where: { href_matches: `${url('')}*` }, eagerness: 'moderate' }] });
+const speculation = JSON.stringify({ prerender: [
+  { where: { selector_matches: '.main-nav a' }, eagerness: 'eager' }, // menu : dès que la souris arrive
+  { where: { href_matches: `${url('')}*` }, eagerness: 'moderate' },
+] });
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -195,17 +198,18 @@ const year = new Date().getFullYear();
 
   /* Mobile et tablette : menu déroulant plein écran sous l'en-tête */
   @media (max-width: 74.99rem) {
-    .main-nav { display: none; position: fixed; inset: 4.5rem 0 0 0; background: #fff; padding: 1rem 1.25rem 2rem; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--color-border); }
+    .main-nav { display: none; position: fixed; inset: 4.5rem 0 0 0; background: #fff; padding: 1rem .25rem 2rem; /* le texte s'aligne sur le bord du logo */ overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--color-border); }
     .main-nav.is-open { display: block; }
     :global(.no-js) .main-nav { display: block; position: static; }
-    .main-nav ul { flex-direction: column; gap: .25rem; max-width: 40rem; margin-inline: auto; }
+    .main-nav ul { flex-direction: column; gap: .25rem; }
     .main-nav a { font-size: 1.15rem; padding: .85rem 1rem; border-radius: var(--radius-sm); }
     :global(body.menu-open) { overflow: hidden; }
   }
   @media (min-width: 75rem) {
     .menu-toggle { display: none; }
     .brand { margin-inline-end: 0; }
-    .main-nav { margin-inline-start: auto; }
+    /* Le menu suit le logo ; les langues restent à l'autre bout (inversé automatiquement en arabe). */
+    .main-nav { margin-inline: 1.5rem auto; }
   }
   @media (max-width: 30rem) {
     .brand-sub { display: none; }

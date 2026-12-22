@@ -20,5 +20,6 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   devToolbar: { enabled: false }, // masque la barre d'outils d'Astro en local
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  // Styles écrits dans la page (environ 4 Ko compressés) : le navigateur n'attend pas un second fichier.
+  build: { format: 'directory', inlineStylesheets: 'always' },
 });

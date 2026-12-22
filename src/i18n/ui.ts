@@ -11,8 +11,8 @@ export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'fr';
 export const langList = Object.keys(languages) as Lang[];
 
-// Pages du menu, dans l'ordre. Le chemin est le même dans les trois langues.
-export const navPages = ['', 'research', 'team', 'publications', 'datasets', 'news', 'join', 'contact'] as const;
+// Pages du menu, dans l'ordre : les travaux, puis les personnes, puis comment nous joindre. Le chemin est le même dans les trois langues.
+export const navPages = ['', 'research', 'publications', 'datasets', 'team', 'news', 'join', 'contact'] as const;
 export type PageKey = (typeof navPages)[number];
 
 const fr = {

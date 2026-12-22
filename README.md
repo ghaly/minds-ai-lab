@@ -37,7 +37,7 @@ L'adresse sera `https://<compte>.github.io/<nom-du-depot>/`. Un domaine personna
 | `src/data/openings.yaml` | offres de stage, thèse, postdoc |
 | `src/styles/theme.css` | **toutes les couleurs** du site |
 | `src/i18n/ui.ts` | textes fixes (menus, boutons) en FR / EN / AR |
-| `public/logo.png`, `public/favicon.png` | symbole du logo (en-tête, onglet du navigateur) |
+| `public/logo.webp`, `public/favicon.png` | symbole du logo (en-tête, onglet du navigateur) |
 | `public/images/logo-full.png`, `public/og-image.png` | logo complet, image de partage sur les réseaux |
 | `public/images/team/` | photos des membres |
 
@@ -116,7 +116,7 @@ Les 3 actualités les plus récentes apparaissent sur l'accueil.
 ## Changer les couleurs ou le logo
 
 - Couleurs : modifiez uniquement `src/styles/theme.css`. Vérifiez le contraste texte/fond (au moins 4,5:1) sur https://webaim.org/resources/contrastchecker/.
-- Logo : remplacez `public/logo.png` (symbole carré, fond transparent), `public/favicon.png` (64×64) et `public/og-image.png` (1200×630) en gardant les mêmes noms de fichiers.
+- Logo : remplacez `public/logo.webp` (symbole carré de 132 px, fond transparent), `public/favicon.png` (64×64) et `public/og-image.png` (1200×630) en gardant les mêmes noms de fichiers.
 
 ## Informations à confirmer
 
