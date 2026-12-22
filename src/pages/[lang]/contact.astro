@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Empty from '../../components/Empty.astro';
+import { site, tr, url, known, hasContact, linkLabels, langPaths } from '../../lib/data';
+import { useT, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const c = site.contact;
+const icon = {
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+  pin: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  uni: 'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18',
+};
+const address = tr(c.address, lang);
+const rows = [
+  known(c.email) && { ic: 'mail', label: t('contact.email'), text: c.email!, href: `mailto:${c.email}`, ltr: true },
+  known(c.phone) && { ic: 'phone', label: t('contact.phone'), text: c.phone!, href: `tel:${c.phone!.replace(/\s/g, '')}`, ltr: true },
+  known(address) && { ic: 'pin', label: t('contact.address'), text: address, href: c.map_url },
+  { ic: 'uni', label: t('contact.affiliation'), text: tr(site.university, lang) },
+].filter((r) => !!r) as { ic: keyof typeof icon; label: string; text: string; href?: string; ltr?: boolean }[];
+const links = Object.entries(site.links ?? {}).filter(([, v]) => v);
+---
+<Base lang={lang} title={t('nav.contact')} path="contact">
+  <PageHeader lang={lang} title={t('nav.contact')} intro={t('contact.intro')} />
+  <section class="section">
+    {!hasContact && <div class="container notice"><Empty text={t('contact.none')} icon="news" /></div>}
+    <div class="container contact">
+      <dl class="contact-list">
+        {rows.map((r) => (
+          <div class="row">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={icon[r.ic]} /></svg></span>
+            <dt>{r.label}</dt>
+            <dd>{r.href ? <a href={r.href} dir={r.ltr ? 'ltr' : undefined}>{r.text}</a> : r.text}</dd>
+          </div>
+        ))}
+        {links.length > 0 && (
+          <div class="row">
+            <span class="ic" aria-hidden="true"></span>
+            <dt>{t('contact.links')}</dt>
+            <dd class="links">{links.map(([k, v]) => <a href={v}>{linkLabels[k] ?? k}</a>)}</dd>
+          </div>
+        )}
+      </dl>
+      <aside class="card contact-card">
+        <img src={url('images/logo-full.png')} alt={`${site.name} — ${tr(site.university, 'fr')}`} width="1237" height="324" />
+        <p class="muted">{t('home.cta.text')}</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notice { margin-bottom: 2.5rem; }
+  .contact { display: grid; gap: 2.5rem; align-items: start; }
+  .contact-list { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--color-border); }
+  .row { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid var(--color-border); }
+  .ic { grid-row: span 2; width: 2.75rem; height: 2.75rem; border-radius: 12px; display: grid; place-items: center; background: var(--color-accent-soft); color: var(--color-accent); }
+  .ic svg { width: 22px; height: 22px; }
+  dt { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
+  :global(html[lang="ar"]) dt { letter-spacing: 0; font-size: .9rem; }
+  dd { margin: .15rem 0 0; font-size: 1.1rem; color: var(--color-primary); font-weight: 500; }
+  .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .contact-card { align-items: flex-start; gap: 1rem; padding: 2rem; }
+  .contact-card img { width: 100%; max-width: 340px; }
+  .contact-card p { margin: 0; }
+  @media (min-width: 56rem) { .contact { grid-template-columns: 1.4fr 1fr; gap: 4rem; } }
+</style>

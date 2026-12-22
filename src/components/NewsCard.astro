@@ -1,0 +1,23 @@
+---
+import type { NewsItem } from '../lib/data';
+import { tr, formatDate, pageUrl, url } from '../lib/data';
+import { useT, type Lang } from '../i18n/ui';
+import Txt from './Txt.astro';
+interface Props { item: NewsItem; lang: Lang; level?: 'h2' | 'h3' }
+const { item, lang, level = 'h3' } = Astro.props;
+const t = useT(lang);
+const H = level;
+---
+<article class="card card--link news-card">
+  {item.image && <img class="news-img" src={url(`images/news/${item.image}`)} alt="" loading="lazy" />}
+  <p class="card-meta"><time datetime={item.date}>{formatDate(item.date, lang)}</time></p>
+  <H class="news-title"><a href={pageUrl(lang, `news/${item.slug}`)}><Txt text={tr(item.title, lang)} /></a></H>
+  {item.summary && <p class="muted"><Txt text={tr(item.summary, lang)} /></p>}
+  <p class="card-foot"><span class="link-arrow" aria-hidden="true">{t('news.read')}</span></p>
+</article>
+
+<style>
+  .news-title { font-size: 1.2rem; }
+  .news-img { margin: -1.75rem -1.75rem 1.25rem; width: calc(100% + 3.5rem); max-width: none; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+  .card-foot { color: var(--color-accent); }
+</style>

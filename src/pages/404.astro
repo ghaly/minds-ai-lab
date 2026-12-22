@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { pageUrl } from '../lib/data';
+---
+<Base lang="fr" title="Page introuvable" path="" noindex>
+  <section class="section container">
+    <h1>Page introuvable</h1>
+    <p>La page demandée n'existe pas. <a href={pageUrl('fr')}>Retour à l'accueil</a></p>
+    <p lang="en" dir="ltr">Page not found. <a href={pageUrl('en')}>Back to home</a></p>
+    <p lang="ar" dir="rtl">الصفحة غير موجودة. <a href={pageUrl('ar')}>العودة إلى الصفحة الرئيسية</a></p>
+  </section>
+</Base>

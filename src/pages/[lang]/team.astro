@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Empty from '../../components/Empty.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import { team, langPaths, type Role } from '../../lib/data';
+import { useT, type Lang, type UiKey } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const groups: Role[] = ['head', 'permanent', 'postdoc', 'engineer', 'phd', 'alumni'];
+---
+<Base lang={lang} title={t('nav.team')} path="team">
+  <PageHeader lang={lang} title={t('nav.team')} intro={t('team.intro')} />
+  <div class="container team">
+    {team.length === 0 && <Empty text={t('team.none')} icon="user" />}
+    {groups.map((role) => {
+      const members = team.filter((m) => m.role === role);
+      return members.length > 0 && (
+        <section class="group" aria-labelledby={`h-${role}`}>
+          <div class="group-head">
+            <h2 id={`h-${role}`}>{t(`team.${role}` as UiKey)}</h2>
+            <span class="count">{members.length}</span>
+          </div>
+          <div class={`grid ${role === 'head' ? 'grid--2' : 'grid--3'}`}>
+            {members.map((m) => <PersonCard member={m} lang={lang} featured={role === 'head'} />)}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>
+
+<style>
+  .team { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .group + .group { margin-top: 3.5rem; }
+  .group-head { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; }
+  .group-head h2 { margin: 0; font-size: 1.5rem; }
+  .count { font-size: .85rem; font-weight: 600; color: var(--color-accent); background: var(--color-accent-soft); border-radius: 999px; padding: .1rem .6rem; }
+</style>

@@ -1,0 +1,29 @@
+# Axes de recherche, affichés à égalité sur l'accueil et sur la page Recherche, dans l'ordre de ce fichier.
+# id : identifiant court, sans espace ni accent (utilisé dans projects.yaml, team.yaml et publications.bib).
+# Les deux axes ont été donnés par le laboratoire ; leurs descriptions sont des propositions.
+# icon : language, frugal, text, image, health, hand, forecast (facultatif).
+# « [à confirmer] » n'apparaît pas sur le site : validez ou remplacez ces textes avant la mise en ligne.
+
+- id: low-resource-languages
+  icon: language
+  title:
+    fr: "Grands modèles de langue (LLM) pour les langues peu dotées"
+    en: "Large language models (LLMs) for low-resource languages"
+    ar: "النماذج اللغوية الكبيرة (LLM) للغات قليلة الموارد"
+  summary:
+    fr: "Le hassaniya, le pulaar, le wolof et le soninké disposent de peu de textes et d’enregistrements numériques. Nous cherchons à adapter les modèles de langue à ces langues, pour qu’elles aient leur place dans les outils d’IA. [à confirmer]"
+    en: "Hassaniya, Pulaar, Wolof and Soninke have few digital texts and recordings. We work on adapting language models to these languages, so that they have their place in AI tools. [à confirmer]"
+    ar: "لا يتوفر للحسانية والبولارية والولفية والسوننكية سوى القليل من النصوص والتسجيلات الرقمية. نعمل على تكييف النماذج اللغوية مع هذه اللغات حتى تجد مكانها في أدوات الذكاء الاصطناعي. [à confirmer]"
+
+- id: frugal-ai
+  icon: frugal
+  title:
+    fr: "IA frugale"
+    en: "Frugal AI"
+    ar: "الذكاء الاصطناعي المقتصد"
+  summary:
+    fr: "Concevoir des modèles qui demandent moins de données, de calcul et d’énergie, pour qu’ils fonctionnent aussi avec du matériel modeste. [à confirmer]"
+    en: "Designing models that need less data, computing power and energy, so that they also run on modest hardware. [à confirmer]"
+    ar: "تصميم نماذج تحتاج إلى قدر أقل من البيانات والحوسبة والطاقة، لتعمل أيضًا على أجهزة متواضعة. [à confirmer]"
+
+# Pour ajouter un axe, copiez un bloc ci-dessus et changez son id.

@@ -1,0 +1,20 @@
+# Membres du laboratoire.
+# role : head | permanent | postdoc | phd | engineer | alumni
+# photo : nom d'un fichier placé dans public/images/team/ (laisser vide = image par défaut)
+# themes : liste d'id de themes.yaml
+# Les champs title (fonction) et bio sont traduisibles (fr / en / ar).
+# Une fiche dont le nom contient [à confirmer] n'est pas affichée : remplacez l'entrée ci-dessous.
+
+- name: "Nom du ou de la responsable [à confirmer]"
+  role: head
+  title:
+    fr: "Responsable du laboratoire — grade [à confirmer]"
+    en: "Head of lab — title [à confirmer]"
+    ar: "رئيس(ة) المختبر — الرتبة [à confirmer]"
+  photo: ""
+  themes: [low-resource-languages, frugal-ai]
+  email: ""
+  links:
+    scholar: ""
+    orcid: ""
+    website: ""

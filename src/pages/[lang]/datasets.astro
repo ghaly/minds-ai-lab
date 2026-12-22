@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Empty from '../../components/Empty.astro';
+import Txt from '../../components/Txt.astro';
+import { datasets, publications, tr, themeById, colon, langPaths } from '../../lib/data';
+import { useT, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const groups = [
+  { kind: 'dataset', title: t('data.datasets') },
+  { kind: 'tool', title: t('data.tools') },
+] as const;
+---
+<Base lang={lang} title={t('nav.datasets')} path="datasets">
+  <PageHeader lang={lang} title={t('nav.datasets')} intro={t('data.intro')} />
+  <div class="container">
+    {datasets.length === 0 && <div class="section"><Empty text={t('data.none')} icon="data" /></div>}
+    {groups.map((g) => {
+      const list = datasets.filter((d) => d.kind === g.kind);
+      return list.length > 0 && (
+        <section class="section" aria-labelledby={`h-${g.kind}`}>
+          <h2 id={`h-${g.kind}`}>{g.title}</h2>
+          <div class="grid grid--2">
+            {list.map((d) => {
+              const th = themeById(d.theme);
+              const pub = d.cite ? publications.find((p) => p.key === d.cite) : undefined;
+              return (
+                <article class="card" id={d.id}>
+                  <h3><Txt text={tr(d.title, lang)} /></h3>
+                  {th && <p><span class="tag"><Txt text={tr(th.title, lang)} /></span></p>}
+                  {d.summary && <p><Txt text={tr(d.summary, lang)} /></p>}
+                  {d.license && <p class="small"><strong>{t('data.license')}{colon(lang)}</strong> {d.license}</p>}
+                  {pub && (
+                    <details>
+                      <summary>{t('data.cite')}</summary>
+                      <pre dir="ltr"><code>{pub.raw}</code></pre>
+                    </details>
+                  )}
+                  {d.url && <p><a class="btn" href={d.url}>{t('data.access')}</a></p>}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>
+
+<style>
+  details summary { cursor: pointer; color: var(--color-accent); margin-bottom: .5rem; }
+  pre { background: var(--color-surface); padding: .75rem; overflow-x: auto; font-size: .8rem; border-radius: 6px; text-align: left; }
+</style>

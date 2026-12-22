@@ -1,0 +1,24 @@
+---
+// Le symbole du logo, dessiné en SVG : demi-sphère (facultative) et colonnes de carrés.
+// Purement décoratif ; garde la même orientation dans les trois langues.
+interface Props { sphere?: boolean; class?: string }
+const { sphere = false, class: cls = '' } = Astro.props;
+const step = 28;
+const cols = [ // nombre de carrés, taille, couleur
+  [12, 23, '#2b3cc4'], [12, 23, '#2f46d2'], [10, 22, '#3552e0'], [8, 20, '#3a65ef'],
+  [6, 17, '#4178fe'], [4, 13, '#5f95ff'], [2, 8, '#29c2e7'],
+] as const;
+const x0 = sphere ? 178 : 0, H = 12 * step;
+const squares = cols.flatMap(([n, s, fill], c) => Array.from({ length: n }, (_, r) => ({
+  x: x0 + c * step + (step - s) / 2, y: H / 2 + (r - n / 2) * step + (step - s) / 2, s, fill,
+})));
+const W = x0 + cols.length * step;
+---
+<svg class={`pixel-grid ${cls}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+  {sphere && <>
+    <defs><radialGradient id="sph" gradientUnits="userSpaceOnUse" cx="112" cy="104" r="235"><stop offset="0" stop-color="#8ae9cb" /><stop offset=".35" stop-color="#2bb991" /><stop offset=".7" stop-color="#149b77" /><stop offset="1" stop-color="#0b6e58" /></radialGradient></defs>
+    <path d={`M170 3A165 165 0 0 0 170 ${H - 3}Z`} fill="url(#sph)" />
+  </>}
+  {squares.map((q) => <rect x={q.x} y={q.y} width={q.s} height={q.s} rx="2" fill={q.fill} />)}
+</svg>
+<style> .pixel-grid { display: block; width: 100%; height: auto; } </style>

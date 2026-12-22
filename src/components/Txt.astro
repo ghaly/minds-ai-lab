@@ -1,0 +1,8 @@
+---
+// Affiche un texte sans les mentions « [à confirmer] » des fichiers de données.
+// Elles restent dans src/data ; pour les retrouver : grep -rn "à confirmer" src/data
+import { plain } from '../lib/data';
+interface Props { text?: string }
+const { text = '' } = Astro.props;
+---
+{plain(text)}

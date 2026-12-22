@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Txt from '../../components/Txt.astro';
+import Empty from '../../components/Empty.astro';
+import { openings, site, tr, formatDate, pageUrl, known, hasContact, colon, langPaths } from '../../lib/data';
+import { useT, type Lang, type UiKey } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const contactHref = known(site.contact.email) ? `mailto:${site.contact.email}` : pageUrl(lang, 'contact');
+const icons = {
+  student: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5',
+  academic: 'M4 20V10l8-6 8 6v10M9 20v-6h6v6',
+  industry: 'M3 20V9l5 3V9l5 3V5h4v15zM3 20h18',
+};
+const blocks = [
+  { icon: icons.student, title: t('join.students.title'), text: t('join.students.text') },
+  { icon: icons.academic, title: t('join.partners.title'), text: t('join.partners.text') },
+  { icon: icons.industry, title: t('join.industry.title'), text: t('join.industry.text') },
+];
+---
+<Base lang={lang} title={t('nav.join')} path="join">
+  <PageHeader lang={lang} title={t('nav.join')} intro={t('join.intro')} />
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid grid--3">
+        {blocks.map((b) => (
+          <article class="card path">
+            <span class="path-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={b.icon} /></svg>
+            </span>
+            <h2 class="h3">{b.title}</h2>
+            <p class="muted">{b.text}</p>
+            {hasContact && <p class="card-foot"><a class="link-arrow" href={contactHref}>{t('join.contact')}<span class="visually-hidden">{colon(lang)} {b.title}</span></a></p>}
+          </article>
+        ))}
+      </div>
+      {!hasContact && <div class="notice"><Empty text={t('contact.none')} icon="news" /></div>}
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="h-openings">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{t('nav.join')}</p>
+          <h2 id="h-openings">{t('join.openings')}</h2>
+        </div>
+      </div>
+      {openings.length ? (
+        <div class="grid grid--2">
+          {openings.map((o) => (
+            <article class={`card ${o.url ? 'card--link' : ''}`}>
+              <p class="card-meta">
+                <span class="tag tag--accent">{t(`join.${o.kind}` as UiKey)}</span>
+                {o.deadline && <span>{t('join.deadline')}{colon(lang)} <time datetime={o.deadline}>{formatDate(o.deadline, lang)}</time></span>}
+              </p>
+              <h3>{o.url ? <a href={o.url}><Txt text={tr(o.title, lang)} /></a> : <Txt text={tr(o.title, lang)} />}</h3>
+              {o.summary && <p class="muted"><Txt text={tr(o.summary, lang)} /></p>}
+              {o.url && <p class="card-foot"><span class="link-arrow" aria-hidden="true">{t('join.details')}</span></p>}
+            </article>
+          ))}
+        </div>
+      ) : <Empty text={t('join.noOpenings')} icon="user" />}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notice { margin-top: 1.5rem; }
+  .h3 { font-size: 1.25rem; }
+  .path-icon { width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 12px; background: var(--color-primary-soft); color: var(--color-primary); margin-bottom: 1.25rem; }
+  .path:hover .path-icon { background: var(--color-accent-soft); color: var(--color-accent); }
+</style>

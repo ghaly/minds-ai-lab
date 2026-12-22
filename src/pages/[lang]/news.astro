@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Empty from '../../components/Empty.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { news, langPaths } from '../../lib/data';
+import { useT, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+---
+<Base lang={lang} title={t('nav.news')} path="news">
+  <PageHeader lang={lang} title={t('nav.news')} intro={t('news.intro')} />
+  <div class="container section">
+    {news.length
+      ? <div class="news-list">{news.map((item) => <NewsCard item={item} lang={lang} level="h2" />)}</div>
+      : <Empty text={t('news.none')} icon="news" />}
+  </div>
+</Base>
+
+<style>
+  .news-list { display: grid; gap: 1rem; max-width: 48rem; }
+  .news-list :global(h2) { font-size: 1.25rem; }
+</style>

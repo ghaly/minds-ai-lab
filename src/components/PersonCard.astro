@@ -1,0 +1,41 @@
+---
+import type { Member } from '../lib/data';
+import { tr, url, themeById, known, plain, linkLabels } from '../lib/data';
+import { useT, type Lang } from '../i18n/ui';
+import Txt from './Txt.astro';
+interface Props { member: Member; lang: Lang; featured?: boolean }
+const { member, lang, featured = false } = Astro.props;
+const t = useT(lang);
+const hasPhoto = !!member.photo;
+const src = hasPhoto ? url(`images/team/${member.photo}`) : url('images/person-placeholder.svg');
+const alt = hasPhoto ? `${t('team.photo')} ${member.name}` : t('team.placeholder');
+const links = Object.entries(member.links ?? {}).filter(([, v]) => v);
+---
+<article class={`card person ${featured ? 'person--featured' : ''}`}>
+  <img src={src} alt={alt} width="112" height="112" loading="lazy" />
+  <div class="person-body">
+    <h3><Txt text={member.name} /></h3>
+    {member.title && <p class="person-title"><Txt text={tr(member.title, lang)} /></p>}
+    {member.themes?.length ? <p class="person-tags">{member.themes.map((id) => { const th = themeById(id); return th ? <span class="tag">{plain(tr(th.title, lang))}</span> : null; })}</p> : null}
+    {member.bio && <p class="small muted"><Txt text={tr(member.bio, lang)} /></p>}
+    {(known(member.email) || links.length > 0) && (
+      <p class="person-links">
+        {known(member.email) && <a href={`mailto:${member.email}`}>{t('contact.email')}<span class="visually-hidden"> — {member.name}</span></a>}
+        {links.map(([k, v]) => <a href={v}>{linkLabels[k] ?? k}<span class="visually-hidden"> — {member.name}</span></a>)}
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .person { flex-direction: row; gap: 1.25rem; align-items: flex-start; }
+  .person img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--color-primary-soft); box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--color-border); }
+  .person--featured img { width: 112px; height: 112px; }
+  .person-body { min-width: 0; }
+  .person h3 { margin: .15rem 0 .2rem; font-size: 1.15rem; }
+  .person-title { color: var(--color-muted); margin-bottom: .6rem; font-size: .95rem; }
+  .person-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+  .person-links { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+  .person-links a { font-size: .82rem; font-weight: 600; text-decoration: none; padding: .15rem .65rem; border: 1px solid var(--color-border); border-radius: 999px; }
+  .person-links a:hover { border-color: var(--color-accent); }
+</style>

@@ -1,0 +1,8 @@
+---
+// Symbole du logo officiel (sphère + pixels), découpé depuis public/images/logo-full.png.
+// Pour le changer : remplacez public/logo.png (carré, fond transparent).
+import { url } from '../lib/data';
+interface Props { size?: number }
+const { size = 40 } = Astro.props;
+---
+<img src={url('logo.png')} width={size} height={size} alt="" class="logo" />

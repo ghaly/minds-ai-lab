@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Fichiers de travail, gardés hors du dépôt public
+A-CONFIRMER.md
+RESEARCH.md
+.claude/

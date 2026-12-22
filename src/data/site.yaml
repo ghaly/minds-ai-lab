@@ -1,0 +1,47 @@
+# Informations générales du laboratoire.
+# Tout texte traduisible a trois versions : fr, en, ar.
+# Si une traduction manque, le site affiche la version française.
+# « [à confirmer] » signale une information à valider : la mention n'apparaît pas sur le site.
+# Une coordonnée qui la contient (courriel, téléphone, adresse) est masquée.
+
+name: "MINDS-AI Lab"
+
+university:
+  fr: "Université de Nouakchott — Faculté des Sciences et Techniques"
+  en: "University of Nouakchott — Faculty of Science and Technology"
+  ar: "جامعة نواكشوط — كلية العلوم والتقنيات"
+
+# Une seule phrase, affichée en haut de la page d'accueil.
+mission:
+  fr: "Nous faisons avancer la recherche en intelligence artificielle, au service de la société. [à confirmer]"
+  en: "We advance artificial intelligence research in the service of society. [à confirmer]"
+  ar: "نسهم في تقدّم أبحاث الذكاء الاصطناعي خدمةً للمجتمع. [à confirmer]"
+
+# Chiffres clés (3 ou 4). Un chiffre laissé vide n'est pas affiché ;
+# la rangée apparaît sur l'accueil dès qu'un chiffre est rempli.
+numbers:
+  - value:
+    label: { fr: "membres", en: "members", ar: "الأعضاء" }
+  - value:
+    label: { fr: "doctorant·e·s", en: "PhD students", ar: "طلاب الدكتوراه" }
+  - value:
+    label: { fr: "publications", en: "publications", ar: "المنشورات" }
+  - value:
+    label: { fr: "projets en cours", en: "ongoing projects", ar: "المشاريع الجارية" }
+
+contact:
+  email: "[à confirmer]"
+  phone: "[à confirmer]"
+  address:
+    fr: "Adresse du laboratoire [à confirmer]"
+    en: "Lab address [à confirmer]"
+    ar: "عنوان المختبر [à confirmer]"
+  # Lien vers OpenStreetMap ou Google Maps (facultatif)
+  map_url: ""
+
+# Liens externes (facultatifs) : laissez vide pour masquer.
+links:
+  github: ""
+  linkedin: ""
+  scholar: ""
+  hal: ""

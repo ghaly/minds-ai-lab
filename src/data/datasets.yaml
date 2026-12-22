@@ -1,0 +1,20 @@
+# Jeux de données et outils publiés par le laboratoire.
+# Modèle (copiez-le sans les « # ») :
+#
+# - id: mon-dataset
+#   kind: dataset                 # dataset | tool
+#   theme: low-resource-languages
+#   title:
+#     fr: "Nom du jeu de données"
+#     en: "Dataset name"
+#     ar: "اسم مجموعة البيانات"
+#   summary:
+#     fr: "Ce qu'il contient, en une ou deux phrases."
+#     en: "What it contains, in one or two sentences."
+#     ar: "ما تحتويه، في جملة أو جملتين."
+#   license: "CC BY 4.0"
+#   url: "https://..."            # lien de téléchargement ou dépôt
+#   cite: "clé-bibtex"            # clé d'une entrée de publications.bib (facultatif)
+#
+# Aucun jeu de données réel n'a encore été communiqué : la liste est vide.
+[]

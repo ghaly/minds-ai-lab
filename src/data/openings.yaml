@@ -1,0 +1,15 @@
+# Offres en cours (stages, thèses, postdocs). Laissez [] s'il n'y en a pas.
+# Modèle :
+#
+# - kind: internship              # internship | phd | postdoc | engineer
+#   deadline: "2027-03-31"        # facultatif
+#   title:
+#     fr: "Stage de master : ..."
+#     en: "Master's internship: ..."
+#     ar: "تدريب ماستر: ..."
+#   summary:
+#     fr: "..."
+#     en: "..."
+#     ar: "..."
+#   url: ""                       # lien vers la fiche détaillée (PDF ou page)
+[]

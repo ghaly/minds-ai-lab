@@ -1,0 +1,22 @@
+# Projets de recherche. Ajoutez une entrée par projet.
+# Modèle (copiez-le sans les « # ») :
+#
+# - id: mon-projet
+#   theme: frugal-ai              # id de themes.yaml
+#   status: ongoing               # ongoing | completed
+#   start: "2025"
+#   end: "2027"                   # facultatif
+#   title:
+#     fr: "Titre du projet"
+#     en: "Project title"
+#     ar: "عنوان المشروع"
+#   summary:
+#     fr: "Résumé en deux phrases."
+#     en: "Two-sentence summary."
+#     ar: "ملخص في جملتين."
+#   funders: ["Nom du financeur"]
+#   partners: ["Nom du partenaire"]
+#   url: ""
+#
+# Aucun projet réel n'a encore été communiqué : la liste est vide.
+[]

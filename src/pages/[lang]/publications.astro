@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Empty from '../../components/Empty.astro';
+import PubItem from '../../components/PubItem.astro';
+import { publications, themes, tr, plain, colon, langPaths } from '../../lib/data';
+import { useT, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const years = [...new Set(publications.map((p) => p.year))].sort().reverse();
+const usedThemes = themes.filter((th) => publications.some((p) => p.themes.includes(th.id)));
+---
+<Base lang={lang} title={t('nav.publications')} path="publications">
+  <PageHeader lang={lang} title={t('nav.publications')} intro={t('pubs.intro')} />
+  <div class="container section">
+    {publications.length === 0 ? <Empty text={t('pubs.none')} icon="doc" /> : (
+      <>
+        <form class="filters" role="search" data-filters hidden>
+          <div>
+            <label for="f-text">{t('pubs.search')}</label>
+            <input id="f-text" type="search" name="q" />
+          </div>
+          <div>
+            <label for="f-year">{t('pubs.filterYear')}</label>
+            <select id="f-year" name="year">
+              <option value="">{t('pubs.all')}</option>
+              {years.map((y) => <option value={y}>{y}</option>)}
+            </select>
+          </div>
+          {usedThemes.length > 0 && (
+            <div>
+              <label for="f-theme">{t('pubs.filterTheme')}</label>
+              <select id="f-theme" name="theme">
+                <option value="">{t('pubs.all')}</option>
+                {usedThemes.map((th) => <option value={th.id}>{plain(tr(th.title, lang))}</option>)}
+              </select>
+            </div>
+          )}
+          <p class="muted small" aria-live="polite">{t('pubs.count')}{colon(lang)} <span data-count>{publications.length}</span></p>
+        </form>
+
+        {years.map((y) => (
+          <section class="year" data-year-section={y} aria-labelledby={`y-${y}`}>
+            <h2 id={`y-${y}`}>{y || '—'}</h2>
+            <ul class="list-plain">
+              {publications.filter((p) => p.year === y).map((p) => <PubItem pub={p} lang={lang} showBib />)}
+            </ul>
+          </section>
+        ))}
+        <div class="nomatch" data-nomatch hidden>
+          <p class="muted">{t('pubs.noMatch')}</p>
+          <button class="btn" type="button" data-reset>{t('pubs.reset')}</button>
+        </div>
+      </>
+    )}
+  </div>
+</Base>
+
+<script>
+  // Filtres (amélioration progressive : sans JavaScript, toute la liste reste visible).
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  if (form) {
+    form.hidden = false;
+    const items = [...document.querySelectorAll<HTMLElement>('.pub')];
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-year-section]')];
+    const count = form.querySelector('[data-count]')!;
+    const noMatch = document.querySelector<HTMLElement>('[data-nomatch]')!;
+    // Recherche sans tenir compte des accents ni des majuscules.
+    const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+    const texts = new Map(items.map((el) => [el, fold(el.dataset.text ?? '')]));
+    // Les filtres sont gardés dans l'adresse : une recherche peut être partagée ou retrouvée.
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name]')];
+    const initial = new URLSearchParams(location.search);
+    for (const f of fields) {
+      const v = initial.get(f.name) ?? '';
+      f.value = v;
+      if (f.value !== v) f.value = '';
+    }
+    const apply = () => {
+      const fd = new FormData(form);
+      const q = fold(String(fd.get('q') ?? ''));
+      const year = String(fd.get('year') ?? '');
+      const theme = String(fd.get('theme') ?? '');
+      let n = 0;
+      for (const el of items) {
+        const ok = (!q || texts.get(el)!.includes(q)) && (!year || el.dataset.year === year) &&
+          (!theme || el.dataset.themes!.split(' ').includes(theme));
+        el.hidden = !ok; if (ok) n++;
+      }
+      for (const s of sections) s.hidden = !s.querySelector('.pub:not([hidden])');
+      count.textContent = String(n);
+      noMatch.hidden = n > 0;
+      const params = new URLSearchParams();
+      for (const f of fields) if (f.value.trim()) params.set(f.name, f.value.trim());
+      history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+    };
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    noMatch.querySelector('[data-reset]')?.addEventListener('click', () => {
+      for (const f of fields) f.value = '';
+      apply(); fields[0].focus();
+    });
+    if (initial.size) apply();
+  }
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; padding: 1rem; background: var(--color-surface); border-radius: var(--radius); margin-bottom: 1.5rem; }
+  .filters > div { display: flex; flex-direction: column; gap: .25rem; }
+  .filters > div { min-width: 0; max-width: 100%; }
+  .filters select { max-width: 100%; text-overflow: ellipsis; }
+  .filters > div:first-child { flex: 1 1 14rem; }
+  .filters p { margin: 0 0 .4rem; margin-inline-start: auto; }
+  .filters[hidden] { display: none; }
+  .year { margin-bottom: 2.5rem; }
+  .year h2 { font-size: 1.4rem; padding-bottom: .5rem; border-bottom: 2px solid var(--color-primary); display: inline-block; margin-bottom: 0; }
+  .year ul { border-top: 1px solid var(--color-border); }
+  .nomatch { padding: 2rem 0; }
+  .nomatch[hidden] { display: none; }
+  .year[hidden] { display: none; }
+</style>

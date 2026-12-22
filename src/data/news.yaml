@@ -1,0 +1,28 @@
+# Actualités, de la plus récente à la plus ancienne (le site trie aussi par date).
+# slug : identifiant court, unique, sans espace ni accent (sert d'adresse à la page).
+# date : AAAA-MM-JJ entre guillemets.
+# body : texte complet ; laissez une ligne vide entre deux paragraphes.
+
+- slug: site-en-ligne
+  date: "2026-12-21"   # date de mise en ligne : [à confirmer]
+  title:
+    fr: "Mise en ligne du site du laboratoire"
+    en: "The lab website is online"
+    ar: "إطلاق الموقع الإلكتروني للمختبر"
+  summary:
+    fr: "Le nouveau site de MINDS-AI Lab présente nos axes de recherche, notre équipe et nos offres de stage et de doctorat."
+    en: "The new MINDS-AI Lab website presents our research themes, our team, and our internship and PhD openings."
+    ar: "يعرض الموقع الجديد لمختبر MINDS-AI محاور بحثنا وفريقنا وعروض التدريب والدكتوراه."
+  body:
+    fr: |
+      Le nouveau site de MINDS-AI Lab présente nos axes de recherche, notre équipe et nos offres de stage et de doctorat.
+
+      Les contenus seront complétés au fur et à mesure.
+    en: |
+      The new MINDS-AI Lab website presents our research themes, our team, and our internship and PhD openings.
+
+      Content will be added progressively.
+    ar: |
+      يعرض الموقع الجديد لمختبر MINDS-AI محاور بحثنا وفريقنا وعروض التدريب والدكتوراه.
+
+      سيُستكمل المحتوى تدريجيًا.

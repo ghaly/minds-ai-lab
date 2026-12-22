@@ -1,0 +1,16 @@
+---
+// Icône d'un axe de recherche (champ « icon » de themes.yaml) ; sans champ, icône générale.
+interface Props { icon?: string }
+const { icon = 'default' } = Astro.props;
+const paths: Record<string, string> = {
+  language: 'M4 4h16v12h-9l-5 4v-4H4zM8 8.5h8M8 12h5',
+  frugal: 'M5 19c0-9 5-14 15-14 0 10-4 15-11 15-2 0-3.5-.8-4-1zM4 21c2-5 5-8 10-10',
+  hand: 'M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V13M17 9.5a1.5 1.5 0 0 1 3 0V15a6.5 6.5 0 0 1-6.5 6.5c-2.6 0-4.2-1-5.5-3l-3.6-5.6a1.5 1.5 0 0 1 2.4-1.8L8 13',
+  forecast: 'M3 20h18M4 15l4-5 4 3 4-7 4 4',
+  text: 'M4 5h16M4 10h16M4 15h10M4 20h7',
+  image: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',
+  health: 'M3 12h4l2-6 4 12 2-6h6',
+  default: 'M12 7V4M12 20v-3M7 12H4M20 12h-3M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7',
+};
+---
+<span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={paths[icon] ?? paths.default} /></svg></span>

@@ -1,0 +1,25 @@
+/*
+ * COULEURS DU SITE — tout est ici.
+ * Elles reprennent le logo officiel (public/images/logo-full.png).
+ * Gardez un contraste d'au moins 4,5:1 entre le texte et son fond (WCAG AA) :
+ * vérifiez avec https://webaim.org/resources/contrastchecker/
+ */
+:root {
+  /* Couleur principale : bleu marine du texte « MINDS-AI Lab » du logo */
+  --color-primary: #111b5e;        /* contraste 15,6:1 sur blanc */
+  --color-primary-dark: #0b1244;
+  --color-primary-soft: #e9ebf7;   /* fond clair dérivé du bleu */
+
+  /* Couleur d'accent : vert de la sphère du logo, assombri pour rester lisible */
+  --color-accent: #0b6e58;         /* contraste 6,2:1 sur blanc (le vert clair #20ac88 du logo n'est que 2,9:1) */
+  --color-accent-soft: #e5f4ef;
+
+  /* Neutres */
+  --color-bg: #ffffff;
+  --color-surface: #f6f7fa;
+  --color-text: #1a1f2b;           /* contraste 16:1 sur blanc */
+  --color-muted: #4a5170;          /* contraste 8:1 sur blanc */
+  --color-border: #d9dce8;
+  --color-on-primary: #ffffff;
+
+}

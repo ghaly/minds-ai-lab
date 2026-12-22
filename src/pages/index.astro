@@ -1,0 +1,15 @@
+---
+// Page racine : redirige vers la version française (langue principale).
+import { pageUrl } from '../lib/data';
+const target = pageUrl('fr');
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content={`0; url=${target}`} />
+  <link rel="canonical" href={target} />
+  <title>MINDS-AI Lab</title>
+</head>
+<body><p><a href={target}>MINDS-AI Lab — Accueil</a></p></body>
+</html>

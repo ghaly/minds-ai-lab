@@ -1,0 +1,221 @@
+---
+import '../styles/theme.css';
+import '../styles/global.css';
+import { languages, langList, navPages, useT, type Lang } from '../i18n/ui';
+import { site, tr, url, pageUrl, known, plain, linkLabels, hasContact } from '../lib/data';
+import Logo from '../components/Logo.astro';
+
+interface Props {
+  lang: Lang;
+  title: string;          // titre de la page (sans le nom du labo)
+  description?: string;
+  path?: string;          // chemin après la langue, ex. "team" ou "news/site-en-ligne"
+  current?: string;       // entrée du menu à marquer comme active
+  noindex?: boolean;      // page à exclure des moteurs de recherche (404)
+}
+const { lang, title, description, path = '', current = path.split('/')[0], noindex = false } = Astro.props;
+const t = useT(lang);
+const dir = languages[lang].dir;
+const fullTitle = path || noindex ? `${title} — ${site.name}` : `${site.name} — ${title}`;
+const desc = plain(description ?? tr(site.mission, lang));
+const canonical = new URL(pageUrl(lang, path), Astro.site).href;
+const alt = (l: Lang) => new URL(pageUrl(l, path), Astro.site).href;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={lang} dir={dir} class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc} />
+  {noindex ? <meta name="robots" content="noindex" /> : (
+    <>
+      <link rel="canonical" href={canonical} />
+      {langList.map((l) => <link rel="alternate" hreflang={l} href={alt(l)} />)}
+      <link rel="alternate" hreflang="x-default" href={alt('fr')} />
+    </>
+  )}
+  <link rel="icon" href={url("favicon.png")} type="image/png" />
+  <link rel="apple-touch-icon" href={url("apple-touch-icon.png")} />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#111b5e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={languages[lang].locale} />
+  <meta property="og:image" content={new URL(url("og-image.png"), Astro.site).href} />
+  <meta property="og:image:alt" content={`Logo ${site.name}`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>document.documentElement.classList.remove('no-js')</script>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'ResearchOrganization',
+    name: site.name, url: new URL(url(''), Astro.site).href,
+    parentOrganization: { '@type': 'CollegeOrUniversity', name: plain(tr(site.university, lang)) || undefined },
+  }).replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <a class="skip-link" href="#main">{t('skip')}</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href={pageUrl(lang)}>
+        <Logo size={44} />
+        <span class="brand-text">
+          <span class="brand-name">MINDS-AI <span class="brand-lab">Lab</span></span>
+          <span class="brand-sub">{tr(site.university, lang).split(' — ')[0]}</span>
+        </span>
+      </a>
+
+      <nav id="main-nav" class="main-nav" aria-label={t('nav.label')}>
+        <ul class="list-plain">
+          {navPages.slice(1).map((p) => (
+            <li><a href={pageUrl(lang, p)} aria-current={p === current ? 'page' : undefined}>{t(`nav.${p}`)}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="lang" aria-label={t('lang.switch')}>
+        <ul class="list-plain">
+          {langList.map((l) => (
+            <li>
+              <a href={pageUrl(l, path)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>
+                <span aria-hidden="true">{languages[l].short}</span><span class="visually-hidden">{languages[l].label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="visually-hidden">{t('menu')}</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src={url('images/logo-full.png')} alt={`${site.name} — ${tr(site.university, 'fr')}`} width="1237" height="324" loading="lazy" />
+        <p class="small muted">{known(tr(site.contact.address, lang)) ? tr(site.contact.address, lang) : t('home.title')}</p>
+      </div>
+      <div>
+        <p class="footer-title">{t('nav.label')}</p>
+        <ul class="list-plain footer-nav">
+          {navPages.slice(1, -2).map((p) => <li><a href={pageUrl(lang, p)}>{t(`nav.${p}`)}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">{t('nav.contact')}</p>
+        <ul class="list-plain footer-nav footer-nav--single">
+          {known(site.contact.email) && <li><a href={`mailto:${site.contact.email}`} dir="ltr">{site.contact.email}</a></li>}
+          <li><a href={pageUrl(lang, 'join')}>{t('home.join')}</a></li>
+          <li><a href={pageUrl(lang, 'contact')}>{hasContact ? t('join.contact') : t('nav.contact')}</a></li>
+          {Object.entries(site.links ?? {}).filter(([, v]) => v).map(([k, v]) => <li><a href={v}>{linkLabels[k] ?? k}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom small">
+      <span>© {year} {site.name} · {tr(site.university, lang)}</span>
+      <span class="footer-langs">{langList.map((l) => <a href={pageUrl(l, path)} lang={l}>{languages[l].label}</a>)}</span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+    const nav = document.getElementById('main-nav');
+    const setOpen = (open: boolean) => {
+      btn?.setAttribute('aria-expanded', String(open));
+      nav?.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+      // Menu ouvert : le contenu caché derrière n'est plus atteignable au clavier.
+      document.querySelectorAll('main, .site-footer').forEach((el) => el.toggleAttribute('inert', open));
+      if (open) nav?.querySelector('a')?.focus();
+    };
+    btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    // Passage au grand écran menu ouvert : on referme.
+    window.matchMedia('(min-width: 75rem)').addEventListener('change', () => setOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav?.classList.contains('is-open')) { setOpen(false); btn?.focus(); }
+    });
+    const header = document.querySelector('.site-header');
+    const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  </script>
+</body>
+</html>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.88); backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+  .site-header.is-scrolled { border-bottom-color: var(--color-border); box-shadow: 0 6px 24px -18px rgba(17,27,94,.5); }
+  .header-inner { display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; }
+
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--color-primary); margin-inline-end: auto; min-width: 0; }
+  .brand :global(.logo) { flex-shrink: 0; }
+  .brand-text { display: flex; flex-direction: column; min-width: 0; overflow: hidden; line-height: 1.15; }
+  .brand-name { font-family: var(--font-latin); font-weight: 700; font-size: 1.2rem; letter-spacing: -.01em; white-space: nowrap; }
+  .brand-lab { font-weight: 300; }
+  .brand-sub { font-size: .78rem; color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: .15rem; }
+
+  .main-nav ul { display: flex; gap: .15rem; }
+  .main-nav a { display: block; padding: .5rem .7rem; text-decoration: none; color: var(--color-text); font-weight: 500; font-size: .97rem; border-radius: 999px; transition: background .15s, color .15s; white-space: nowrap; }
+  .main-nav a:hover { background: var(--color-primary-soft); color: var(--color-primary); }
+  .main-nav a[aria-current="page"] { color: var(--color-primary); background: var(--color-primary-soft); font-weight: 600; }
+
+  .lang ul { display: flex; padding: .2rem; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; }
+  .lang a { display: block; min-width: 2.2rem; padding: .25rem .55rem; text-align: center; text-decoration: none; border-radius: 999px; font-weight: 600; font-size: .82rem; color: var(--color-muted); line-height: 1.5; }
+  .lang a:hover { color: var(--color-primary); }
+  .lang a[aria-current] { background: var(--color-primary); color: #fff; }
+
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; color: var(--color-primary); cursor: pointer; }
+  .menu-toggle .icon-close { display: none; }
+  .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+  .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+  /* Mobile et tablette : menu déroulant plein écran sous l'en-tête */
+  @media (max-width: 74.99rem) {
+    .main-nav { display: none; position: fixed; inset: 4.5rem 0 0 0; background: #fff; padding: 1rem 1.25rem 2rem; overflow-y: auto; border-top: 1px solid var(--color-border); }
+    .main-nav.is-open { display: block; }
+    :global(.no-js) .main-nav { display: block; position: static; }
+    .main-nav ul { flex-direction: column; gap: .25rem; max-width: 40rem; margin-inline: auto; }
+    .main-nav a { font-size: 1.15rem; padding: .85rem 1rem; border-radius: var(--radius-sm); }
+    :global(body.menu-open) { overflow: hidden; }
+  }
+  @media (min-width: 75rem) {
+    .menu-toggle { display: none; }
+    .brand { margin-inline-end: 0; }
+    .main-nav { margin-inline-start: auto; }
+  }
+  @media (max-width: 30rem) {
+    .brand-sub { display: none; }
+    .brand-name { font-size: 1.05rem; }
+    .brand :global(.logo) { width: 36px; height: 36px; }
+    .header-inner { gap: .5rem; }
+    .lang a { min-width: 1.9rem; padding: .2rem .4rem; }
+  }
+  @media (max-width: 22rem) { .brand-lab { display: none; } .lang a { min-width: 1.7rem; padding: .2rem .3rem; font-size: .78rem; } .menu-toggle { width: 2.5rem; height: 2.5rem; } }
+
+  main:focus { outline: none; }
+
+  .site-footer { background: var(--color-surface); border-top: 1px solid var(--color-border); }
+  .footer-inner { display: grid; gap: 2.5rem; padding-block: 2.75rem 2rem; }
+  .footer-brand img { width: 280px; height: auto; }
+  .footer-brand p { margin-top: .5rem; }
+  .footer-title { font-weight: 600; color: var(--color-primary); margin-bottom: .75rem; font-size: .95rem; }
+  .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem 1.5rem; }
+  .footer-nav--single { grid-template-columns: 1fr; }
+  .footer-nav a { color: var(--color-muted); text-decoration: none; }
+  .footer-nav a:hover { color: var(--color-accent); text-decoration: underline; }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; border-top: 1px solid var(--color-border); padding-block: 1.25rem; color: var(--color-muted); }
+  .footer-langs { display: flex; gap: 1rem; }
+  .footer-langs a { color: var(--color-muted); }
+  @media (min-width: 48rem) { .footer-inner { grid-template-columns: 1.4fr 1.2fr .8fr; } }
+</style>

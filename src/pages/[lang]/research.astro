@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ThemeIcon from '../../components/ThemeIcon.astro';
+import Txt from '../../components/Txt.astro';
+import { themes, projects, team, tr, colon, langPaths } from '../../lib/data';
+import { useT, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+---
+<Base lang={lang} title={t('nav.research')} path="research">
+  <PageHeader lang={lang} title={t('nav.research')} intro={t('research.intro')} />
+
+  <div class="container">
+    {themes.map((th) => {
+      const list = projects.filter((p) => p.theme === th.id);
+      const members = team.filter((m) => m.role !== 'alumni' && m.themes?.includes(th.id));
+      return (
+        <section class="theme" id={th.id} aria-labelledby={`h-${th.id}`}>
+          <div class="theme-head"><ThemeIcon icon={th.icon} /><h2 id={`h-${th.id}`}><Txt text={tr(th.title, lang)} /></h2></div>
+          <div>
+            <p class="theme-text"><Txt text={tr(th.summary, lang)} /></p>
+            {members.length > 0 && <dl class="facts"><div><dt>{t('research.members')}{colon(lang)}</dt><dd>{members.map((m) => m.name).join(', ')}</dd></div></dl>}
+            {list.length > 0 && (
+              <>
+                <h3 class="projects-title">{t('research.projects')}</h3>
+                <div class="grid">
+                  {list.map((p) => (
+                    <article class:list={['card', { 'card--link': p.url }]}>
+                      <p class="card-meta">
+                        <span class={`tag ${p.status === 'completed' ? '' : 'tag--accent'}`}>{p.status === 'completed' ? t('research.completed') : t('research.ongoing')}</span>
+                        {p.start && <span dir="ltr">{p.start}{p.end ? `–${p.end}` : ''}</span>}
+                      </p>
+                      <h3>{p.url ? <a href={p.url}><Txt text={tr(p.title, lang)} /></a> : <Txt text={tr(p.title, lang)} />}</h3>
+                      {p.summary && <p><Txt text={tr(p.summary, lang)} /></p>}
+                      {(p.funders?.length || p.partners?.length) ? (
+                        <dl class="facts">
+                          {p.funders?.length ? <div><dt>{t('research.funders')}{colon(lang)}</dt><dd>{p.funders.join(', ')}</dd></div> : null}
+                          {p.partners?.length ? <div><dt>{t('research.partners')}{colon(lang)}</dt><dd>{p.partners.join(', ')}</dd></div> : null}
+                        </dl>
+                      ) : null}
+                    </article>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>
+
+<style>
+  .theme { display: grid; gap: 1.25rem 4rem; padding-block: clamp(2rem, 4vw, 3.25rem); }
+  .theme + .theme { border-top: 1px solid var(--color-border); }
+  .theme h2 { margin: 0; }
+  .theme-head { display: flex; gap: 1.1rem; align-items: center; }
+  .theme-head :global(.icon-tile) { margin: 0; flex-shrink: 0; }
+  .theme-text { font-size: 1.15rem; line-height: 1.6; max-width: 42rem; margin: 0; }
+  :global(html[lang="ar"]) .theme-text { line-height: 1.85; }
+  .projects-title { margin: 2.25rem 0 1rem; }
+  @media (min-width: 60rem) { .theme { grid-template-columns: 1fr 1.6fr; } }
+</style>
