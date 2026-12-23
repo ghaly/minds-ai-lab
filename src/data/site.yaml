@@ -16,9 +16,9 @@ university:
 
 # Une seule phrase, affichée en haut de la page d'accueil.
 mission:
-  fr: "Nous faisons avancer la recherche en intelligence artificielle, au service de la société. [à confirmer]"
-  en: "We advance artificial intelligence research for the benefit of society. [à confirmer]"
-  ar: "نسهم في تقدّم أبحاث الذكاء الاصطناعي خدمةً للمجتمع. [à confirmer]"
+  fr: "Nous faisons avancer la recherche, au service de la société. [à confirmer]"
+  en: "We advance research for the benefit of society. [à confirmer]"
+  ar: "نسهم في تقدّم البحث العلمي خدمةً للمجتمع. [à confirmer]"
 
 # Chiffres clés (3 ou 4). Un chiffre laissé vide n'est pas affiché ;
 # la rangée apparaît sur l'accueil dès qu'un chiffre est rempli.
