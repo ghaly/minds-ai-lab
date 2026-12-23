@@ -19,6 +19,7 @@ export type Localized = string | Partial<Record<Lang, string>>;
 export interface Site {
   name: string;
   university: Localized;
+  motto?: string;
   mission: Localized;
   numbers: { value?: string | number | null; label: Localized }[];
   contact: { email?: string; phone?: string; address?: Localized; map_url?: string };

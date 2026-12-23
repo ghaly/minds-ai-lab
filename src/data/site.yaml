@@ -6,6 +6,9 @@
 
 name: "MINDS-AI Lab"
 
+# Devise, en anglais partout : ses initiales forment « LAB ». Laissez "" pour la masquer.
+motto: "Learning Across Boundaries"
+
 university:
   fr: "Université de Nouakchott — Faculté des Sciences et Techniques"
   en: "University of Nouakchott — Faculty of Science and Technology"
@@ -19,6 +22,7 @@ mission:
 
 # Chiffres clés (3 ou 4). Un chiffre laissé vide n'est pas affiché ;
 # la rangée apparaît sur l'accueil dès qu'un chiffre est rempli.
+# Si le chiffre est 1, mettez le libellé au singulier (« membre »).
 numbers:
   - value:
     label: { fr: "membres", en: "members", ar: "الأعضاء" }

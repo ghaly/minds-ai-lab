@@ -41,7 +41,7 @@ const fr = {
   '404.text': 'Cette page n’existe pas ou a changé d’adresse.',
   '404.home': 'Retour à l’accueil',
 
-  'home.title': 'Laboratoire de recherche en intelligence artificielle',
+  'home.title': 'Laboratoire de recherche pluridisciplinaire',
   'home.join': 'Stages, thèses et partenariats',
   'home.research': 'Découvrir nos recherches',
   'home.numbers': 'Le laboratoire en chiffres',
@@ -152,7 +152,7 @@ const en: Dict = {
   '404.text': 'This page does not exist or has moved.',
   '404.home': 'Back to home',
 
-  'home.title': 'Artificial intelligence research lab',
+  'home.title': 'Multidisciplinary research lab',
   'home.join': 'Internships, PhDs and partnerships',
   'home.research': 'Explore our research',
   'home.numbers': 'The lab in numbers',
@@ -261,7 +261,7 @@ const ar: Dict = {
   '404.text': 'هذه الصفحة غير موجودة أو تغيّر عنوانها.',
   '404.home': 'العودة إلى الصفحة الرئيسية',
 
-  'home.title': 'مختبر أبحاث في الذكاء الاصطناعي',
+  'home.title': 'مختبر أبحاث متعدد التخصصات',
   'home.join': 'التدريب والدكتوراه والشراكات',
   'home.research': 'اكتشفوا أبحاثنا',
   'home.numbers': 'المختبر بالأرقام',

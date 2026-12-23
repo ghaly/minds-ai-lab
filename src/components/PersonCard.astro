@@ -37,6 +37,6 @@ const links = Object.entries(member.links ?? {}).filter(([, v]) => v);
   .person-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
   .person-links { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
   .person-links a { font-size: .82rem; font-weight: 600; text-decoration: none; padding: .15rem .65rem; border: 1px solid var(--color-border); border-radius: 999px; }
-  .person-links a:hover { border-color: var(--color-accent); }
+  @media (hover: hover) { .person-links a:hover { border-color: var(--color-accent); } }
   @media (max-width: 24rem), (min-width: 40rem) and (max-width: 46rem) { .person { flex-direction: column; } }
 </style>

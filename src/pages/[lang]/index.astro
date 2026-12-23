@@ -6,7 +6,7 @@ import PubItem from '../../components/PubItem.astro';
 import PixelGrid from '../../components/PixelGrid.astro';
 import ThemeIcon from '../../components/ThemeIcon.astro';
 import { site, themes, projects, news, publications, tr, pageUrl, gridCols, langPaths } from '../../lib/data';
-import { useT, type Lang } from '../../i18n/ui';
+import { languages, useT, type Lang } from '../../i18n/ui';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -37,7 +37,7 @@ const numbers = site.numbers.filter((n) => n.value != null && n.value !== '');
     <section class="stats-wrap" aria-label={t('home.numbers')}>
       <div class="container">
         <ul class="list-plain stats">
-          {numbers.map((n) => <li class="stat"><span class="stat-value">{n.value}</span><span class="stat-label">{tr(n.label, lang)}</span></li>)}
+          {numbers.map((n) => <li class="stat"><span class="stat-value">{typeof n.value === 'number' ? n.value.toLocaleString(lang === 'ar' ? 'ar-u-nu-latn' : languages[lang].locale.replace('_', '-')) : n.value}</span><span class="stat-label">{tr(n.label, lang)}</span></li>)}
         </ul>
       </div>
     </section>
@@ -166,6 +166,6 @@ const numbers = site.numbers.filter((n) => n.value != null && n.value !== '');
   .cta p { color: rgba(255,255,255,.82); margin: 0; max-width: var(--measure); }
   .cta-text, .cta-actions { position: relative; }
   .cta-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-  .cta :global(.cta-art) { position: absolute; inset-inline-end: -1rem; bottom: -2rem; width: 200px; opacity: .12; }
+  .cta :global(.cta-art) { position: absolute; inset-inline-end: -1rem; bottom: -2rem; width: 158px; opacity: .12; }
   @media (min-width: 56rem) { .cta { grid-template-columns: 1fr auto; } }
 </style>

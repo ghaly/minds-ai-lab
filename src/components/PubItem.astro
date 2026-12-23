@@ -42,6 +42,6 @@ const hasLinks = pub.themes.some(themeById) || !!(doiUrl || pub.pdf || pub.url |
   :global([dir="rtl"]) :is(.pub-title, .pub-meta) { text-align: right; }
   .pub-links { margin: .35rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .88rem; }
   .pub-links a { font-weight: 600; text-decoration: none; padding: .15rem .6rem; border: 1px solid var(--color-border); border-radius: 999px; }
-  .pub-links a:hover { border-color: var(--color-accent); }
+  @media (hover: hover) { .pub-links a:hover { border-color: var(--color-accent); } }
   @media (min-width: 30.01rem) { .pub--year { grid-template-columns: 4.5rem minmax(0, 1fr); } .pub--year::before { grid-row: span 3; } }
 </style>

@@ -17,10 +17,10 @@ const usedThemes = themes.filter((th) => publications.some((p) => p.themes.inclu
   <div class="container section">
     {publications.length === 0 ? <Empty text={t('pubs.none')} icon="doc" /> : (
       <>
-        <form class="filters" role="search" data-filters hidden>
+        <form class="filters" role="search" data-filters>
           <div>
             <label for="f-text">{t('pubs.search')}</label>
-            <input id="f-text" type="search" name="q" />
+            <input id="f-text" type="search" name="q" enterkeyhint="search" />
           </div>
           <div>
             <label for="f-year">{t('pubs.filterYear')}</label>
@@ -62,7 +62,6 @@ const usedThemes = themes.filter((th) => publications.some((p) => p.themes.inclu
   // Filtres (amélioration progressive : sans JavaScript, toute la liste reste visible).
   const form = document.querySelector<HTMLFormElement>('[data-filters]');
   if (form) {
-    form.hidden = false;
     const items = [...document.querySelectorAll<HTMLElement>('.pub')];
     const sections = [...document.querySelectorAll<HTMLElement>('[data-year-section]')];
     const count = form.querySelector('[data-count]')!;
@@ -97,7 +96,11 @@ const usedThemes = themes.filter((th) => publications.some((p) => p.themes.inclu
       history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
     };
     form.addEventListener('input', apply);
-    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Écran tactile : le clavier se ferme, les résultats sont visibles.
+      if (matchMedia('(pointer: coarse)').matches) (document.activeElement as HTMLElement | null)?.blur();
+    });
     noMatch.querySelector('[data-reset]')?.addEventListener('click', () => {
       for (const f of fields) f.value = '';
       apply(); fields[0].focus();
@@ -114,7 +117,7 @@ const usedThemes = themes.filter((th) => publications.some((p) => p.themes.inclu
   .filters > div:first-child { flex: 1 1 14rem; }
   .filters p { margin: 0 0 .4rem; margin-inline-start: auto; }
   @media (max-width: 40rem) { .filters > div { flex: 1 1 100%; } }
-  .filters[hidden] { display: none; }
+  :global(.no-js) .filters { display: none; } /* présents dès le départ : la liste ne saute pas au chargement */
   .year { margin-bottom: 2.5rem; }
   .year h2 { font-size: 1.4rem; padding-bottom: .5rem; border-bottom: 2px solid var(--color-primary); display: inline-block; margin-bottom: 0; }
   .year ul { border-top: 1px solid var(--color-border); }

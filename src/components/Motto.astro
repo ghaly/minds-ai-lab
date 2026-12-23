@@ -1,0 +1,11 @@
+---
+// Devise du laboratoire (site.yaml). Elle reste en anglais dans les trois langues :
+// ses initiales, mises en valeur, forment « LAB » ; placez-la toujours sous le nom du laboratoire.
+import { site } from '../lib/data';
+const words = (site.motto ?? '').split(' ').filter(Boolean);
+---
+<span class="motto" lang="en" dir="ltr">{words.map((w, i) => <Fragment>{i > 0 && ' '}<b>{w[0]}</b>{w.slice(1)}</Fragment>)}</span>
+<style>
+  .motto { font-family: var(--font-latin); font-weight: 500; }
+  .motto b { font-weight: 700; color: var(--color-accent); }
+</style>
