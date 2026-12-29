@@ -4,6 +4,7 @@ import { load } from 'js-yaml';
 import { defaultLang, typo, type Lang } from '../i18n/ui';
 import { parseBibtex, type Publication } from './bibtex';
 import { validateContent } from './validate';
+import { dropEmpty, fileName } from './clean';
 
 import siteRaw from '../data/site.yaml?raw';
 import themesRaw from '../data/themes.yaml?raw';
@@ -47,16 +48,19 @@ function yaml<T>(raw: string, file: string): T {
   }
 }
 
+/** Fichier contenant une liste de fiches. */
+const yamlList = <T>(raw: string, file: string) => dropEmpty(yaml<T[]>(raw, file));
+
 export const site = yaml<Site>(siteRaw, 'site.yaml');
-export const themes = yaml<Theme[]>(themesRaw, 'themes.yaml');
-const allMembers = yaml<Member[]>(teamRaw, 'team.yaml');
+export const themes = yamlList<Theme>(themesRaw, 'themes.yaml');
+const allMembers = yamlList<Member>(teamRaw, 'team.yaml').map((m) => ({ ...m, photo: fileName(m.photo) }));
 export const team = allMembers.filter((m) => m.name && !m.name.includes('[à confirmer]'));
-export const projects = yaml<Project[]>(projectsRaw, 'projects.yaml');
-export const news = yaml<NewsItem[]>(newsRaw, 'news.yaml')
-  .map((n) => ({ ...n, date: String(n.date) }))
+export const projects = yamlList<Project>(projectsRaw, 'projects.yaml');
+export const news = yamlList<NewsItem>(newsRaw, 'news.yaml')
+  .map((n) => ({ ...n, date: String(n.date), image: fileName(n.image) }))
   .sort((a, b) => b.date.localeCompare(a.date));
-export const datasets = yaml<Dataset[]>(datasetsRaw, 'datasets.yaml');
-const allOpenings = yaml<Opening[]>(openingsRaw, 'openings.yaml');
+export const datasets = yamlList<Dataset>(datasetsRaw, 'datasets.yaml');
+const allOpenings = yamlList<Opening>(openingsRaw, 'openings.yaml');
 /** Offres dont la date limite n'est pas dépassée (vérifié à chaque publication du site). */
 const today = new Date().toISOString().slice(0, 10);
 export const openings = allOpenings.filter((o) => !o.deadline || String(o.deadline) >= today);

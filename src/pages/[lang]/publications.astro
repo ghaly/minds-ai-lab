@@ -12,7 +12,7 @@ const t = useT(lang);
 const years = [...new Set(publications.map((p) => p.year))].sort().reverse();
 const usedThemes = themes.filter((th) => publications.some((p) => p.themes.includes(th.id)));
 ---
-<Base lang={lang} title={t('nav.publications')} path="publications">
+<Base lang={lang} title={t('nav.publications')} description={t('pubs.intro')} path="publications">
   <PageHeader lang={lang} title={t('nav.publications')} intro={t('pubs.intro')} />
   <div class="container section">
     {publications.length === 0 ? <Empty text={t('pubs.none')} icon="doc" /> : (

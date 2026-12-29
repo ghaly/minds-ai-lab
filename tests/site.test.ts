@@ -39,8 +39,11 @@ test('chaque page a sa langue, un seul titre principal et la politique de sécur
   }
 });
 
-test('la page 404 n’est pas référencée', () => {
-  const page = pages.find((p) => p.file === '404.html')!.html;
-  assert.match(page, /name="robots" content="noindex"/);
-  assert.doesNotMatch(page, /rel="canonical"/);
+test('les pages 404 et administration ne sont pas référencées', () => {
+  for (const file of ['404.html', 'admin/index.html']) {
+    const page = pages.find((p) => p.file === file)!.html;
+    assert.match(page, /name="robots" content="noindex"/, file);
+    assert.doesNotMatch(page, /rel="canonical"/, file);
+  }
+  assert.doesNotMatch(readFileSync('dist/sitemap.xml', 'utf8'), /admin/);
 });

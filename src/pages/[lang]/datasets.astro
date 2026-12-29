@@ -14,7 +14,7 @@ const groups = [
   { kind: 'tool', title: t('data.tools') },
 ] as const;
 ---
-<Base lang={lang} title={t('nav.datasets')} path="datasets">
+<Base lang={lang} title={t('nav.datasets')} description={t('data.intro')} path="datasets">
   <PageHeader lang={lang} title={t('nav.datasets')} intro={t('data.intro')} />
   <div class="container">
     {datasets.length === 0 && <div class="section"><Empty text={t('data.none')} icon="data" /></div>}

@@ -10,7 +10,7 @@ export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 ---
-<Base lang={lang} title={t('nav.news')} path="news">
+<Base lang={lang} title={t('nav.news')} description={t('news.intro')} path="news">
   <PageHeader lang={lang} title={t('nav.news')} intro={t('news.intro')} />
   <div class="container section">
     {news.length

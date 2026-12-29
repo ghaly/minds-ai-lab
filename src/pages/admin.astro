@@ -1,0 +1,23 @@
+---
+// Porte d'entrée de l'espace d'administration, à l'adresse /admin/ : non référencée et absente du menu.
+// L'édition se fait dans Pages CMS, qui vérifie l'identité et les droits ; cette page ne contient aucun secret.
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+const editor = 'https://app.pagescms.org/github/ghaly/minds-ai-lab';
+const history = 'https://github.com/ghaly/minds-ai-lab/actions';
+---
+<Base lang="fr" title="Administration" description="Espace réservé à l’équipe du laboratoire." path="" noindex>
+  <PageHeader lang="fr" title="Administration" intro="Mettre à jour l’équipe, les publications, les actualités et les offres du laboratoire." />
+  <div class="container section prose">
+    <p><a class="btn" href={editor}>Ouvrir l’administration</a></p>
+    <p class="muted">Réservé aux personnes invitées par le laboratoire.</p>
+    <h2>Comment ça marche</h2>
+    <ol>
+      <li>Connectez-vous avec l’adresse e-mail qui a reçu l’invitation, ou avec GitHub.</li>
+      <li>Choisissez une rubrique, modifiez le formulaire, puis enregistrez.</li>
+      <li>Le site se met à jour tout seul en 1 à 2 minutes.</li>
+    </ol>
+    <h2>Si la modification n’apparaît pas</h2>
+    <p>Une erreur dans le contenu arrête la publication, et la version en ligne reste intacte. La raison est indiquée dans <a href={history}>le suivi des publications</a>.</p>
+  </div>
+</Base>

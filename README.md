@@ -23,6 +23,25 @@ Pour produire la version finale (dossier `dist/`) : `npm run build`, puis `npm r
 
 L'adresse sera `https://<compte>.github.io/<nom-du-depot>/`. Un domaine personnalisé se configure dans la même page **Settings → Pages**.
 
+## Espace d'administration
+
+L'adresse `/admin/` du site mène à [Pages CMS](https://app.pagescms.org/github/ghaly/minds-ai-lab), qui permet de modifier le contenu avec des formulaires, sans toucher au code. Chaque enregistrement est envoyé sur `main` et met le site à jour en 1 à 2 minutes.
+
+**Première mise en service** (une seule fois, par le propriétaire du dépôt) :
+
+1. Connectez-vous à https://app.pagescms.org avec GitHub.
+2. Installez l'application GitHub de Pages CMS en choisissant **Only select repositories**, puis seulement ce dépôt.
+3. Ouvrez le projet et vérifiez que les rubriques s'affichent (Équipe, Publications, Actualités…).
+
+**Inviter quelqu'un** : dans Pages CMS, **Collaborators → Invite collaborator**, puis son adresse e-mail. Un compte GitHub n'est pas nécessaire. Les personnes invitées modifient le contenu et les images, pas le code. Retirez leur accès au même endroit quand elles quittent le laboratoire.
+
+À savoir :
+
+- Le dépôt est public : tout ce qui est enregistré est visible, même supprimé ensuite. N'y mettez aucune information confidentielle.
+- Les formulaires sont décrits dans `.pages.yml`. Si vous ajoutez un champ dans `src/data/`, ajoutez-le aussi dans ce fichier, sinon il serait effacé au prochain enregistrement (`npm test` le signale).
+- Les commentaires des fichiers `src/data/*.yaml` disparaissent au premier enregistrement ; les explications restent dans ce README et dans les formulaires.
+- Avec un nom de domaine, changez aussi `settings.site.url` dans `.pages.yml`.
+
 ## Où se trouve quoi
 
 | Fichier | Contenu |
@@ -35,6 +54,7 @@ L'adresse sera `https://<compte>.github.io/<nom-du-depot>/`. Un domaine personna
 | `src/data/news.yaml` | actualités |
 | `src/data/datasets.yaml` | jeux de données et outils |
 | `src/data/openings.yaml` | offres de stage, thèse, postdoc |
+| `.pages.yml` | formulaires de l'espace d'administration |
 | `src/styles/theme.css` | **toutes les couleurs** du site |
 | `src/i18n/ui.ts` | textes fixes (menus, boutons) en FR / EN / AR |
 | `public/logo.svg`, `public/favicon.png` | symbole du logo (en-tête, onglet du navigateur) |
@@ -140,4 +160,4 @@ Si un fichier de `src/data/` contient une erreur (axe inconnu, photo absente, da
 
 Une offre dont la date limite est passée disparaît à la publication suivante. Pour l'enlever sans rien modifier : onglet **Actions → Déployer sur GitHub Pages → Run workflow**.
 
- La politique de sécurité (scripts, images et polices du site uniquement) est dans `astro.config.mjs` : pour intégrer un service extérieur (carte, vidéo), il faudra l'y autoriser.
+La politique de sécurité (scripts, images et polices du site uniquement) est dans `astro.config.mjs` : pour intégrer un service extérieur (carte, vidéo), il faudra l'y autoriser.

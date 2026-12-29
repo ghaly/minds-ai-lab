@@ -1,0 +1,250 @@
+# Espace d'administration du site (Pages CMS : https://app.pagescms.org).
+# Ce fichier décrit les formulaires ; le contenu reste dans src/data.
+# Toute clé utilisée dans src/data doit figurer ici : à l'enregistrement, les clés inconnues sont retirées.
+# Les commentaires des fichiers src/data disparaissent aussi au premier enregistrement ; le mode d'emploi est dans README.md.
+
+settings:
+  content:
+    merge: true
+  site:
+    url: https://ghaly.github.io/minds-ai-lab   # à changer avec le nom de domaine
+  commit:
+    # « app » : l'adresse e-mail des personnes invitées n'apparaît pas dans l'historique, qui est public.
+    identity: app
+    templates:
+      create: "Contenu : ajout de {filename}"
+      update: "Contenu : mise à jour de {filename}"
+      delete: "Contenu : suppression de {filename}"
+      rename: "Contenu : {oldFilename} renommé en {newFilename}"
+
+media:
+  - name: team
+    label: Photos des membres
+    input: public/images/team
+    output: /images/team
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 500KB
+    rename: safe
+  - name: news
+    label: Images des actualités
+    input: public/images/news
+    output: /images/news
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 1MB
+    rename: safe
+
+components:
+  title:
+    type: object
+    fields:
+      - { name: fr, label: Français, type: string, required: true }
+      - { name: en, label: Anglais, type: string }
+      - { name: ar, label: Arabe, type: string }
+  line:
+    type: object
+    fields:
+      - { name: fr, label: Français, type: string }
+      - { name: en, label: Anglais, type: string }
+      - { name: ar, label: Arabe, type: string }
+  paragraph:
+    type: object
+    fields:
+      - { name: fr, label: Français, type: text }
+      - { name: en, label: Anglais, type: text }
+      - { name: ar, label: Arabe, type: text }
+  id:
+    type: string
+    required: true
+    description: "Court et unique, par exemple `soutenance-2027`. Ne le changez plus ensuite."
+    pattern: { regex: "^[a-z0-9]+(-[a-z0-9]+)*$", message: "Minuscules sans accent, chiffres et tirets seulement." }
+  link:
+    type: string
+    pattern: { regex: "^https?://\\S+$", message: "L'adresse doit commencer par https://" }
+  themes:
+    type: reference
+    options: { collection: themes, value: "{id}", label: "{title.fr}", search: "id,title.fr", multiple: true }
+  theme:
+    type: reference
+    options: { collection: themes, value: "{id}", label: "{title.fr}", search: "id,title.fr" }
+
+content:
+  - name: team
+    label: Équipe
+    icon: UserGroup
+    type: file
+    path: src/data/team.yaml
+    operations: false
+    site: { path: /fr/team/ }
+    list: { collapsible: { collapsed: true, summary: "{name}" } }
+    fields:
+      - { name: name, label: Prénom et nom, type: string, required: true, description: "Une fiche dont le nom contient « [à confirmer] » n'est pas affichée." }
+      - name: role
+        label: Statut
+        type: select
+        required: true
+        description: "Quand une personne quitte le laboratoire, choisissez « Ancien membre » au lieu de supprimer sa fiche."
+        options:
+          values:
+            - { value: head, label: Responsable }
+            - { value: permanent, label: Membre permanent }
+            - { value: postdoc, label: Postdoctorant·e }
+            - { value: engineer, label: Ingénieur·e }
+            - { value: phd, label: Doctorant·e }
+            - { value: alumni, label: Ancien membre }
+      - { name: title, label: Fonction, component: line }
+      - { name: bio, label: Présentation courte, component: paragraph }
+      - { name: photo, label: Photo, type: image, description: "Carrée, environ 400 × 400 pixels, 500 Ko au plus. Demandez l'accord de la personne.", options: { media: team } }
+      - { name: themes, label: Axes de recherche, component: themes }
+      - { name: email, label: E-mail, type: string, description: "Visible par tous sur le site.", pattern: { regex: "^[^\\s@<>\"]+@[^\\s@<>\"]+\\.[^\\s@<>\"]+$", message: "Adresse e-mail incorrecte." } }
+      - name: links
+        label: Liens
+        type: object
+        fields:
+          - { name: scholar, label: Google Scholar, component: link }
+          - { name: orcid, label: ORCID, component: link }
+          - { name: website, label: Page personnelle, component: link }
+
+  - name: publications
+    label: Publications (BibTeX)
+    icon: Book02
+    type: file
+    path: src/data/publications.bib
+    format: raw
+    operations: false
+
+  - name: news
+    label: Actualités
+    icon: News01
+    type: file
+    path: src/data/news.yaml
+    operations: false
+    site: { path: /fr/news/ }
+    list: { collapsible: { collapsed: true, summary: "{date} · {title.fr}" } }
+    fields:
+      - { name: slug, label: Adresse de la page, component: id }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: title, label: Titre, component: title }
+      - { name: summary, label: Résumé en une phrase, component: paragraph }
+      - { name: body, label: Texte complet, component: paragraph, description: "Laissez une ligne vide entre deux paragraphes." }
+      - { name: image, label: Image, type: image, options: { media: news } }
+      - { name: image_alt, label: Description de l'image, component: line, description: "Obligatoire s'il y a une image : elle est lue aux personnes qui ne la voient pas." }
+
+  - name: projects
+    label: Projets
+    icon: Folder01
+    type: file
+    path: src/data/projects.yaml
+    operations: false
+    site: { path: /fr/research/ }
+    list: { collapsible: { collapsed: true, summary: "{title.fr}" } }
+    fields:
+      - { name: id, label: Identifiant, component: id }
+      - { name: title, label: Titre, component: title }
+      - { name: theme, label: Axe de recherche, component: theme, required: true }
+      - name: status
+        label: État
+        type: select
+        options: { values: [{ value: ongoing, label: En cours }, { value: completed, label: Terminé }] }
+      - { name: start, label: Année de début, type: string, pattern: { regex: "^\\d{4}$", message: "Quatre chiffres, par exemple 2027." } }
+      - { name: end, label: Année de fin, type: string, pattern: { regex: "^\\d{4}$", message: "Quatre chiffres, par exemple 2027." } }
+      - { name: summary, label: Résumé, component: paragraph }
+      - { name: funders, label: Financeurs, type: string, list: true }
+      - { name: partners, label: Partenaires, type: string, list: true }
+      - { name: url, label: Lien, component: link }
+
+  - name: datasets
+    label: Données et outils
+    icon: Database01
+    type: file
+    path: src/data/datasets.yaml
+    operations: false
+    site: { path: /fr/datasets/ }
+    list: { collapsible: { collapsed: true, summary: "{title.fr}" } }
+    fields:
+      - { name: id, label: Identifiant, component: id }
+      - name: kind
+        label: Type
+        type: select
+        required: true
+        options: { values: [{ value: dataset, label: Jeu de données }, { value: tool, label: Outil }] }
+      - { name: title, label: Nom, component: title }
+      - { name: theme, label: Axe de recherche, component: theme }
+      - { name: summary, label: Résumé, component: paragraph }
+      - { name: license, label: Licence, type: string, description: "Par exemple CC BY 4.0." }
+      - { name: url, label: Lien de téléchargement, component: link }
+      - { name: cite, label: Publication à citer, type: string, description: "Clé BibTeX de la publication, par exemple `nom2026titre`." }
+
+  - name: openings
+    label: Offres
+    icon: Briefcase01
+    type: file
+    path: src/data/openings.yaml
+    operations: false
+    site: { path: /fr/join/ }
+    list: { collapsible: { collapsed: true, summary: "{title.fr}" } }
+    fields:
+      - name: kind
+        label: Type
+        type: select
+        required: true
+        options: { values: [{ value: internship, label: Stage }, { value: phd, label: Thèse }, { value: postdoc, label: Postdoctorat }, { value: engineer, label: Poste d'ingénieur }] }
+      - { name: title, label: Titre, component: title }
+      - { name: deadline, label: Date limite, type: date, default: "", description: "Après cette date, l'offre disparaît à la publication suivante du site.", options: { format: yyyy-MM-dd } }
+      - { name: summary, label: Résumé, component: paragraph }
+      - { name: url, label: Lien vers la fiche, component: link }
+
+  - name: themes
+    label: Axes de recherche
+    icon: Target01
+    type: file
+    path: src/data/themes.yaml
+    operations: false
+    site: { path: /fr/research/ }
+    list: { collapsible: { collapsed: true, summary: "{title.fr}" } }
+    fields:
+      - { name: id, label: Identifiant, component: id }
+      - name: icon
+        label: Icône
+        type: select
+        options: { values: [{ value: language, label: Langues }, { value: frugal, label: Feuille }, { value: text, label: Texte }, { value: image, label: Image }, { value: health, label: Santé }, { value: hand, label: Main }, { value: forecast, label: Courbe }] }
+      - { name: title, label: Titre, component: title }
+      - { name: short, label: Nom court (étiquettes), component: line }
+      - { name: summary, label: Résumé, component: paragraph }
+
+  - name: site
+    label: Informations du laboratoire
+    icon: Settings01
+    type: file
+    path: src/data/site.yaml
+    operations: false
+    site: { path: /fr/contact/ }
+    fields:
+      - { name: name, label: Nom, type: string, required: true }
+      - { name: motto, label: Devise (en anglais), type: string }
+      - { name: university, label: Université et faculté, component: title }
+      - { name: mission, label: Phrase d'accueil, component: title }
+      - name: numbers
+        label: Chiffres clés
+        description: "Un chiffre vide n'est pas affiché. Si le chiffre est 1, mettez le libellé au singulier."
+        type: object
+        list: { max: 4, collapsible: { collapsed: true, summary: "{label.fr} : {value}" } }
+        fields:
+          - { name: value, label: Chiffre, type: number, options: { min: 0 } }
+          - { name: label, label: Libellé, component: title }
+      - name: contact
+        label: Contact
+        description: "Une coordonnée qui contient « [à confirmer] » n'est pas affichée."
+        type: object
+        fields:
+          - { name: email, label: E-mail, type: string, pattern: { regex: "^(\\[à confirmer\\]|[^\\s@<>\"]+@[^\\s@<>\"]+\\.[^\\s@<>\"]+)$", message: "Adresse e-mail incorrecte." } }
+          - { name: phone, label: Téléphone, type: string }
+          - { name: address, label: Adresse, component: line }
+          - { name: map_url, label: Lien vers la carte, component: link }
+      - name: links
+        label: Liens externes
+        type: object
+        fields:
+          - { name: github, label: GitHub, component: link }
+          - { name: linkedin, label: LinkedIn, component: link }
+          - { name: scholar, label: Google Scholar, component: link }
+          - { name: hal, label: HAL, component: link }

@@ -17,7 +17,7 @@
     ar: "اللغات قليلة الموارد"
   summary:
     fr: "Le hassaniya, le pulaar, le wolof et le soninké disposent de peu de textes et d’enregistrements numériques. Nous cherchons à adapter les modèles de langue à ces langues, pour qu’elles aient leur place dans les outils d’IA. [à confirmer]"
-    en: "Hassaniya, Pulaar, Wolof and Soninke have very little digital text and speech data. We work on adapting language models to these languages so that AI tools support them better. [à confirmer]"
+    en: "Very little digital text and speech data exists for Hassaniya, Pulaar, Wolof and Soninke. We work on adapting language models to these languages so that AI tools support them better. [à confirmer]"
     ar: "لا يتوفر للحسانية والبولارية والولفية والسوننكية سوى القليل من النصوص والتسجيلات الرقمية. نعمل على تكييف النماذج اللغوية مع هذه اللغات حتى تجد مكانها في أدوات الذكاء الاصطناعي. [à confirmer]"
 
 - id: frugal-ai

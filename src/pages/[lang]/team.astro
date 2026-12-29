@@ -11,7 +11,7 @@ const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const groups: Role[] = ['head', 'permanent', 'postdoc', 'engineer', 'phd', 'alumni'];
 ---
-<Base lang={lang} title={t('nav.team')} path="team">
+<Base lang={lang} title={t('nav.team')} description={t('team.intro')} path="team">
   <PageHeader lang={lang} title={t('nav.team')} intro={t('team.intro')} />
   <div class="container team">
     {team.length === 0 && <Empty text={t('team.none')} icon="user" />}

@@ -24,7 +24,7 @@ const rows = [
 ].filter((r) => !!r) as { ic: keyof typeof icon; label: string; text: string; href?: string; ltr?: boolean }[];
 const links = Object.entries(site.links ?? {}).filter(([, v]) => v);
 ---
-<Base lang={lang} title={t('nav.contact')} path="contact">
+<Base lang={lang} title={t('nav.contact')} description={t('contact.intro')} path="contact">
   <PageHeader lang={lang} title={t('nav.contact')} intro={t('contact.intro')} />
   <section class="section">
     {!hasContact && <div class="container notice"><Empty text={t('contact.none')} icon="mail" /></div>}
