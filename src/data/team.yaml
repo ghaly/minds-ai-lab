@@ -8,9 +8,9 @@
 - name: "Nom du ou de la responsable [à confirmer]"
   role: head
   title:
-    fr: "Responsable du laboratoire — grade [à confirmer]"
-    en: "Head of lab — title [à confirmer]"
-    ar: "رئيس(ة) المختبر — الرتبة [à confirmer]"
+    fr: "Responsable du laboratoire [à confirmer]"
+    en: "Head of lab [à confirmer]"
+    ar: "رئيس(ة) المختبر [à confirmer]"
   photo: ""
   themes: [low-resource-languages, frugal-ai]
   email: ""

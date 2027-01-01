@@ -35,3 +35,7 @@ test('signale un axe inconnu, une photo absente, un rôle inconnu et un doublon'
   const n = { slug: 'a', date: '2026-01-01', title: 'A' };
   assert.match(check({ news: [n, n] })[0], /deux fois/);
 });
+
+test('signale une information obligatoire du laboratoire laissée vide', () => {
+  assert.match(check({ site: { ...base().site, mission: '' } })[0], /mission.*vide/);
+});

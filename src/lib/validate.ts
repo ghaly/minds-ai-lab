@@ -55,6 +55,9 @@ export function validateContent(c: Content, fileExists: (path: string) => boolea
     else if (all.indexOf(id) !== i) out.push(`${where} : identifiant « ${id} » utilisé deux fois.`);
   });
 
+  (['name', 'university', 'mission'] as const).forEach((k) => {
+    if (!name(c.site[k]).trim()) out.push(`site.yaml : « ${k} » est vide.`);
+  });
   email('site.yaml', c.site.contact.email);
   url('site.yaml', 'map_url', c.site.contact.map_url);
   links('site.yaml', c.site.links);

@@ -43,9 +43,26 @@ function cleanLatex(s: string): string {
 function formatAuthor(a: string): string {
   const name = cleanLatex(a);
   if (!name.includes(',')) return name;
-  const [last, first] = name.split(',').map((s) => s.trim());
-  return first ? `${first} ${last}` : last;
+  // « Nom, Prénom » ou « Nom, Jr., Prénom ».
+  const parts = name.split(',').map((s) => s.trim()).filter(Boolean);
+  return parts.length > 1 ? [parts.at(-1), parts[0], ...parts.slice(1, -1)].join(' ') : parts[0] ?? '';
 }
+
+/** Sépare les auteurs sur « and », sauf entre accolades (nom d'un organisme) ; « and others » devient « et al. ». */
+function splitAuthors(s: string): string[] {
+  const names = [''];
+  let depth = 0;
+  for (const part of s.split(/(\s+and\s+|[{}])/i)) {
+    if (depth === 0 && /^\s+and\s+$/i.test(part)) { names.push(''); continue; }
+    if (part === '{') depth++;
+    else if (part === '}') depth--;
+    names[names.length - 1] += part;
+  }
+  return names.map((a) => (a.trim().toLowerCase() === 'others' ? 'et al.' : formatAuthor(a))).filter(Boolean);
+}
+
+/** Adresses et DOI : retire les protections LaTeX (« \\_ », « {\\_} », « \\% »…). */
+const cleanUrl = (s?: string) => s?.replace(/\{?\\([_%&#~])\}?/g, '$1').trim();
 
 export function parseBibtex(src: string): Publication[] {
   const out: Publication[] = [];
@@ -119,13 +136,13 @@ export function parseBibtex(src: string): Publication[] {
       key,
       type,
       title: cleanLatex(fields.title ?? ''),
-      authors: (fields.author ?? '').split(/\s+and\s+/i).map(formatAuthor).filter(Boolean),
+      authors: splitAuthors(fields.author ?? ''),
       year: (fields.year ?? '').trim(),
       venue: cleanLatex(venue),
-      doi: fields.doi?.trim(),
-      url: fields.url?.trim(),
-      pdf: fields.pdf?.trim(),
-      code: fields.code?.trim(),
+      doi: cleanUrl(fields.doi),
+      url: cleanUrl(fields.url),
+      pdf: cleanUrl(fields.pdf),
+      code: cleanUrl(fields.code),
       note: fields.note ? cleanLatex(fields.note) : undefined,
       themes: (fields.theme ?? fields.themes ?? '').split(/[,;]/).map((s) => s.trim()).filter(Boolean),
       raw,

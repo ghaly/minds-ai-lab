@@ -30,3 +30,11 @@ test('ignore les lignes commentées et trie par année décroissante', () => {
 test('signale une accolade manquante au lieu de perdre des publications', () => {
   assert.throws(() => parseBibtex('\n@article{cassee, title = {Oubli, year = {2025}}\n@misc{suite, title={B}, year={2024}}'), /ligne 2.*cassee/);
 });
+
+test('comprend les exports de Google Scholar et HAL (« and others », organismes, « \_ » dans les liens)', () => {
+  const [p] = parseBibtex(String.raw`@article{a, title={T}, year={2025}, author={Doe, Jane and King, Jr., Martin and {Institut A and B} and others},
+    doi={10.1007/978-3{\_}12}, url={https://exemple.org/a\_b?x=1\&y=2}}`);
+  assert.deepEqual(p.authors, ['Jane Doe', 'Martin King Jr.', 'Institut A and B', 'et al.']);
+  assert.equal(p.doi, '10.1007/978-3_12');
+  assert.equal(p.url, 'https://exemple.org/a_b?x=1&y=2');
+});

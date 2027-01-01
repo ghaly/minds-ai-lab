@@ -51,7 +51,9 @@ function yaml<T>(raw: string, file: string): T {
 /** Fichier contenant une liste de fiches. */
 const yamlList = <T>(raw: string, file: string) => dropEmpty(yaml<T[]>(raw, file));
 
-export const site = yaml<Site>(siteRaw, 'site.yaml');
+const siteData = dropEmpty(yaml<Partial<Site>>(siteRaw, 'site.yaml'));
+/** Une rubrique entièrement vidée dans le formulaire ne doit pas bloquer la publication. */
+export const site: Site = { name: '', university: '', mission: '', ...siteData, numbers: siteData.numbers ?? [], contact: siteData.contact ?? {}, links: siteData.links ?? {} };
 export const themes = yamlList<Theme>(themesRaw, 'themes.yaml');
 const allMembers = yamlList<Member>(teamRaw, 'team.yaml').map((m) => ({ ...m, photo: fileName(m.photo) }));
 export const team = allMembers.filter((m) => m.name && !m.name.includes('[à confirmer]'));

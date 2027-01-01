@@ -1,11 +1,12 @@
 ---
 import type { Member } from '../lib/data';
-import { tr, url, themeById, themeLabel, known, linkLabels } from '../lib/data';
+import { tr, url, themeById, themeLabel, known, plain, linkLabels } from '../lib/data';
 import { useT, type Lang } from '../i18n/ui';
 import Txt from './Txt.astro';
 interface Props { member: Member; lang: Lang; featured?: boolean }
 const { member, lang, featured = false } = Astro.props;
 const t = useT(lang);
+const title = plain(tr(member.title, lang));
 const hasPhoto = !!member.photo;
 const src = hasPhoto ? url(`images/team/${member.photo}`) : url('images/person-placeholder.svg');
 const alt = hasPhoto ? `${t('team.photo')} ${member.name}` : t('team.placeholder');
@@ -15,7 +16,7 @@ const links = Object.entries(member.links ?? {}).filter(([, v]) => v);
   <img src={src} alt={alt} width="112" height="112" loading="lazy" />
   <div class="person-body">
     <h3><Txt text={member.name} /></h3>
-    {member.title && <p class="person-title"><Txt text={tr(member.title, lang)} /></p>}
+    {title && <p class="person-title">{title}</p>}
     {member.themes?.length ? <p class="person-tags">{member.themes.map((id) => { const th = themeById(id); return th ? <span class="tag">{themeLabel(th, lang)}</span> : null; })}</p> : null}
     {member.bio && <p class="small muted"><Txt text={tr(member.bio, lang)} /></p>}
     {(known(member.email) || links.length > 0) && (
